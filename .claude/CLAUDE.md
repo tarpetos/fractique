@@ -21,7 +21,7 @@ and macOS. In `fractique-core`:
 ## Names
 
 The name is **Fractique** everywhere: the app's title, the README, the store listings, the repository, the crates
-and the commands. The short mark `frcq.` was tried and is on hold: do not use it until the owner brings it back.
+and the commands. In a store listing the name is followed by what people search for (`Fractique: Fractal Wallpapers`). The short mark `frcq.` was tried and is on hold: do not use it until the owner brings it back.
 
 ## Rules
 
@@ -91,4 +91,5 @@ is stable, not that it is good.
 | `crates/fractique-server/` | The HTTP server (`fractique-server`): `lib.rs` API, queue and limits; `mcp.rs` MCP over HTTP at `/mcp`; `tests/api.rs`, `tests/mcp.rs`; described in `docs/server.md`. `Dockerfile`, `docker-compose.yml` at the root |
 | `docs/gallery/` (`flames/`, `fractals/`, `isometric/`, `wallpapers/`, a `README.md` in each and one in front), `tools/gallery/make_gallery.py` | A hundred flames, a hundred fractals (`F...`), a hundred isometric fractals (`I...`) and a hundred wallpapers (`W...`) as `.frcq` files beside their pictures; the script makes the pictures and the five pages from the files ("The gallery" in `docs/usage.md`) |
 | `.claude/app-store-release.md` | What a release to the App Store needs: identifiers, commands, sizes, the owner's choices. A store gets a build of a tag, after the tag |
+| `store/listing/`, `tools/store/check_listing.py` | The App Store texts in the 15 languages, one file per store locale, and the check of their lengths |
 | `docs/roadmap.md` | What is done and what comes next |

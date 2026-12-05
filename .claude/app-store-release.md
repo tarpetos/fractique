@@ -13,7 +13,7 @@ tagged on GitHub first, and a store gets a build of that tag. No passwords, keys
 | Team id | `73L32W9C88` |
 | Store platforms | iOS (iPhone and iPad, one build) and macOS |
 | In-app purchase | `app.fractique.pro`, Non-Consumable, one product for both platforms |
-| Listing | English (U.S.); the app itself has 15 languages |
+| Listing | The app's 15 languages. The texts are in `store/listing/<locale>.json` (name, subtitle, keywords, promotional text, description); `python3 tools/store/check_listing.py` checks their lengths. Name, subtitle and keywords change only with a new version |
 | Countries | 172, chosen by the owner; the same for the app and for the purchase |
 | Account holder | The owner: signs in to Xcode and App Store Connect, answers 2FA, accepts agreements |
 | Repository | `tarpetos/fractique`, default branch `master`, pull requests squash-merged |
