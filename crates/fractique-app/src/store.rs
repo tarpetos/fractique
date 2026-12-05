@@ -47,6 +47,11 @@ impl Saves {
     }
 }
 
+// Apple shows its rating prompt at most three times a year, so it is asked for after saves that are far apart.
+pub fn worth_asking(saved: u32) -> bool {
+    matches!(saved, 2 | 10 | 30)
+}
+
 pub fn today() -> String {
     chrono::Local::now().format("%Y-%m-%d").to_string()
 }
@@ -308,6 +313,12 @@ mod tests {
         saves.count("2026-11-23");
         assert_eq!(saves.left("2026-11-23"), FREE_A_DAY - 1);
         assert_eq!(Saves::parse("nonsense").left("2026-11-23"), FREE_A_DAY);
+    }
+
+    #[test]
+    fn a_rating_is_asked_for_three_times() {
+        let asked: Vec<u32> = (0..=100).filter(|saved| worth_asking(*saved)).collect();
+        assert_eq!(asked, [2, 10, 30]);
     }
 
     fn with(kind: Fake, owned: bool) -> (Store, mpsc::Sender<Event>) {

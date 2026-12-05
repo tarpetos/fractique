@@ -334,6 +334,24 @@ impl Backend for Apple {
     }
 }
 
+pub fn ask_for_rating() {
+    unsafe {
+        #[cfg(target_os = "ios")]
+        {
+            let app: *mut AnyObject = msg_send![class!(UIApplication), sharedApplication];
+            let scenes: *mut AnyObject = msg_send![app, connectedScenes];
+            let scene: *mut AnyObject = msg_send![scenes, anyObject];
+            if !scene.is_null() {
+                let _: () = msg_send![class!(SKStoreReviewController), requestReviewInScene: scene];
+            }
+        }
+        #[cfg(target_os = "macos")]
+        {
+            let _: () = msg_send![class!(SKStoreReviewController), requestReview];
+        }
+    }
+}
+
 pub fn open(ctx: &egui::Context) -> Store {
     let (sender, events) = mpsc::channel();
     let first = LINK

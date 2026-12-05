@@ -1408,6 +1408,8 @@ struct App {
     pro: Option<Wanted>,
     #[cfg(feature = "store")]
     saves: store::Saves,
+    #[cfg(feature = "store")]
+    pictures_saved: u32,
     #[cfg(not(any(target_os = "android", target_os = "ios", target_arch = "wasm32")))]
     updates: updates::Updates,
     #[cfg(not(any(target_os = "android", target_os = "ios", target_arch = "wasm32")))]
@@ -2149,6 +2151,8 @@ impl App {
             saves: kept_saves()
                 .or_else(|| stored("saves"))
                 .map_or_else(store::Saves::default, |text| store::Saves::parse(&text)),
+            #[cfg(feature = "store")]
+            pictures_saved: stored("pictures_saved").and_then(|text| text.parse().ok()).unwrap_or(0),
             #[cfg(feature = "store")]
             pro: std::env::var("FRACTIQUE_SHOW")
                 .is_ok_and(|what| what.starts_with("pro"))
@@ -7056,6 +7060,10 @@ impl App {
                     #[cfg(target_os = "ios")]
                     storekit::keep_saves(&self.saves.text());
                 }
+                #[cfg(feature = "store")]
+                {
+                    self.pictures_saved = self.pictures_saved.saturating_add(1);
+                }
                 if timed() {
                     let seconds = self.export_asked.elapsed().as_secs_f32();
                     eprintln!("times: the export is saved after {seconds:.3} s");
@@ -7068,8 +7076,16 @@ impl App {
                         ios::share(&path, [from.left(), from.top(), from.width(), from.height()]);
                     } else if ios::save_to_photos(&path) {
                         self.export.note = self.t("saved");
+                        #[cfg(feature = "store")]
+                        if store::worth_asking(self.pictures_saved) {
+                            storekit::ask_for_rating();
+                        }
                     }
                     self.export.open = false;
+                }
+                #[cfg(all(feature = "store", target_os = "macos"))]
+                if store::worth_asking(self.pictures_saved) {
+                    storekit::ask_for_rating();
                 }
                 #[cfg(target_os = "android")]
                 {
@@ -7497,6 +7513,8 @@ impl eframe::App for App {
         storage.set_string("recent", self.phone.recent_text());
         #[cfg(feature = "store")]
         storage.set_string("saves", self.saves.text());
+        #[cfg(feature = "store")]
+        storage.set_string("pictures_saved", self.pictures_saved.to_string());
         #[cfg(not(any(target_os = "android", target_os = "ios", target_arch = "wasm32")))]
         if let Some(path) = std::env::var_os("FRACTIQUE_DOCUMENT") {
             let _ = std::fs::write(path, self.document());
