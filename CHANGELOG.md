@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+* **App Store builds:** after the 2nd, 10th and 30th saved picture the app asks for a rating with Apple's own prompt.
 * **Gallery:** 80 of the 400 pictures in the dark palettes of one hue, the wallpapers in their hues, renamed after their new colors.
 
 ## 1.0.6
