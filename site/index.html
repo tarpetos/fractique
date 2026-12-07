@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fractique: fractal wallpapers for every screen</title>
+<meta name="description" content="Fractal flames, classic fractals and calm wallpapers at any size, from a phone to a 16K screen. For Windows, macOS, Linux, Android, iPhone and iPad. No account, works offline.">
+<link rel="icon" href="icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Fractique">
+<meta property="og:title" content="Fractique: fractal wallpapers for every screen">
+<meta property="og:description" content="Fractal flames, classic fractals and calm wallpapers at any size, from a phone to a 16K screen. For Windows, macOS, Linux, Android, iPhone and iPad. No account, works offline.">
+<link rel="canonical" href="https://hevlich.com/fractique/">
+<meta property="og:url" content="https://hevlich.com/fractique/">
+<meta property="og:image" content="https://repository-images.githubusercontent.com/1461934447/f534386a-6cd9-493a-8b85-a06717154a86">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+  :root {
+    --panel: rgba(16, 22, 30, 0.36); --panel-line: rgba(255, 255, 255, 0.14);
+    --glass: blur(22px) saturate(1.6);
+    --glint: inset 1px 1px 0 rgba(255, 255, 255, 0.26), inset -1px -1px 0 rgba(255, 255, 255, 0.07), 0 18px 50px rgba(0, 0, 0, 0.35);
+    --text: #f2f5f8; --dim: #c3ccd6; --faint: #8f9aa6;
+    --accent: #e8f2ff; --accent-top: #ffffff; --accent-bottom: #d9e4ef; --on-accent: #0a0f16;
+    --ok: #6fd08c; --warn: #ffd27a;
+    --radius: 22px;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0; color: var(--text); line-height: 1.55;
+    font: 16px/1.55 system-ui, -apple-system, "Segoe UI", "Noto Sans", Ubuntu, Roboto, sans-serif;
+    background: #05070b;
+    min-height: 100vh;
+  }
+  .backdrop { position: fixed; inset: 0; z-index: -1; background: linear-gradient(rgba(5, 7, 11, 0.15), rgba(5, 7, 11, 0.55)), url(backdrop.webp) center / cover no-repeat; }
+  .panel, .chip, .others a, .sbtn, .pill, .tabs, .shot, header.top { -webkit-backdrop-filter: var(--glass); backdrop-filter: var(--glass); box-shadow: var(--glint); }
+  a.panel:hover, .others a:hover, .pill:hover { background: rgba(255, 255, 255, 0.1); }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  p a, td a { text-decoration: underline; text-decoration-color: rgba(255, 255, 255, 0.4); text-underline-offset: 3px; }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+  header.top { position: sticky; top: 0; z-index: 5; background: rgba(10, 14, 20, 0.3); border-bottom: 1px solid var(--panel-line); }
+  header.top .wrap { display: flex; align-items: center; gap: 24px; height: 64px; }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 19px; color: var(--text); }
+  .brand img { width: 32px; height: 32px; border-radius: 8px; }
+  nav { margin-left: auto; display: flex; gap: 22px; font-size: 15px; }
+  nav a { color: var(--dim); white-space: nowrap; }
+  nav svg { width: 17px; height: 17px; margin-right: 7px; vertical-align: calc(0.5cap - 8.5px); }
+  nav a:hover { color: var(--text); text-decoration: none; }
+
+  .hero { text-align: center; padding: 72px 0 40px; }
+  .hero img.logo { width: 112px; height: 112px; border-radius: 26px; filter: drop-shadow(0 12px 40px rgba(150, 180, 220, 0.3)); }
+  h1 { font-size: clamp(34px, 5.4vw, 56px); line-height: 1.1; margin: 22px 0 16px; letter-spacing: -0.02em; }
+  .lead { font-size: 19px; color: var(--dim); max-width: 720px; margin: 0 auto; }
+  .chips { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; margin: 26px 0 0; }
+  .chip { border: 1px solid var(--panel-line); background: var(--panel); border-radius: 999px; padding: 6px 14px; font-size: 14px; color: var(--dim); }
+
+  .download { margin: 38px auto 0; display: flex; flex-direction: column; align-items: center; gap: 14px; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 12px; border-radius: 999px; padding: 15px 30px;
+    font-weight: 650; font-size: 18px; color: var(--on-accent);
+    background: linear-gradient(var(--accent-top), var(--accent-bottom));
+    box-shadow: 0 10px 40px rgba(180, 220, 255, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  }
+  .btn:hover { text-decoration: none; filter: brightness(1.06); }
+  .btn svg { width: 22px; height: 22px; }
+  .meta { color: var(--faint); font-size: 14px; }
+  .support-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+  .sbtn {
+    display: inline-flex; align-items: center; gap: 10px; border-radius: 999px; padding: 14px 28px;
+    font-weight: 650; font-size: 18px; color: var(--text); background: var(--panel); border: 1px solid;
+  }
+  .sbtn:hover { text-decoration: none; }
+  .sbtn svg { width: 20px; height: 20px; }
+  .sbtn.sp { border-color: rgba(234, 74, 170, 0.6); }
+  .sbtn.sp svg { color: #ea4aaa; }
+  .sbtn.sp:hover { background: rgba(234, 74, 170, 0.12); }
+  .sbtn.pa { border-color: rgba(249, 104, 84, 0.6); }
+  .sbtn.pa svg { color: #f96854; }
+  .sbtn.pa:hover { background: rgba(249, 104, 84, 0.12); }
+  .others { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+  .others a { border: 1px solid var(--panel-line); background: var(--panel); border-radius: 999px; padding: 8px 16px; font-size: 14px; color: var(--text); }
+  .others a:hover { border-color: var(--accent); text-decoration: none; }
+  .others a span { color: var(--faint); margin-left: 6px; }
+
+  .shot { display: block; margin: 56px auto 0; border-radius: var(--radius); overflow: hidden; border: 1px solid var(--panel-line); padding: 10px; background: var(--panel); }
+  .shot iframe { border-radius: 14px; }
+  .shot iframe { display: block; width: 100%; aspect-ratio: 16 / 9; border: 0; }
+
+  section { padding: 72px 0 8px; }
+  h2 { font-size: 32px; margin: 0 0 10px; letter-spacing: -0.01em; }
+  .sub { color: var(--dim); margin: 0 0 28px; max-width: 760px; }
+  .panel { background: var(--panel); border: 1px solid var(--panel-line); border-radius: var(--radius); padding: 22px 24px; min-width: 0; }
+
+  .tabs { display: inline-flex; gap: 4px; padding: 4px; border-radius: 999px; background: var(--panel); border: 1px solid var(--panel-line); margin-bottom: 18px; flex-wrap: wrap; }
+  .tabs button { border: 0; background: none; color: var(--dim); font: inherit; font-size: 15px; padding: 8px 18px; border-radius: 999px; cursor: pointer; }
+  .tabs button:hover { color: var(--text); }
+  .tabs button[aria-selected="true"] { color: var(--on-accent); background: linear-gradient(var(--accent-top), var(--accent-bottom)); font-weight: 600; }
+  .tabs button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+  .grid[hidden] { display: none; }
+  .grid figure { margin: 0; border-radius: 14px; overflow: hidden; border: 1px solid var(--panel-line); background: #000; position: relative; }
+  .grid img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; transition: transform 0.3s; }
+  .grid figure:hover img { transform: scale(1.04); }
+  .grid figcaption { position: absolute; left: 0; right: 0; bottom: 0; padding: 18px 10px 7px; font-size: 13px; color: #fff; background: linear-gradient(transparent, rgba(0, 0, 0, 0.7)); opacity: 0; transition: opacity 0.2s; }
+  .grid figure:hover figcaption { opacity: 1; }
+  .note { color: var(--faint); font-size: 13.5px; margin-top: 14px; }
+
+  .features { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .features h3 { margin: 0 0 6px; font-size: 17px; }
+  .features p { margin: 0; color: var(--dim); font-size: 15px; }
+  .features .ico { font-size: 22px; margin-bottom: 8px; color: var(--accent); }
+
+  table { width: 100%; border-collapse: collapse; font-size: 15px; }
+  th, td { text-align: left; padding: 12px 14px; border-bottom: 1px solid var(--panel-line); vertical-align: top; }
+  tr:last-child td { border-bottom: 0; }
+  th { color: var(--dim); font-weight: 600; }
+  td b { color: var(--text); }
+  td { color: var(--dim); }
+  td:first-child { white-space: nowrap; }
+  .reqs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 16px; }
+  .reqs .panel b { display: block; font-size: 22px; color: var(--text); }
+  .reqs .panel span { color: var(--dim); font-size: 14.5px; }
+
+  .tools { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .tools h3 { margin: 0 0 6px; font-size: 17px; }
+  .tools h3 code { font-size: 15px; color: var(--accent); }
+  .tools p { margin: 0 0 14px; color: var(--dim); font-size: 15px; }
+  .tools .others { justify-content: flex-start; gap: 8px; }
+  .tools .others a { padding: 6px 13px; font-size: 13.5px; }
+
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  pre { background: rgba(0, 0, 0, 0.35); border: 1px solid var(--panel-line); border-radius: 12px; padding: 12px 14px; overflow-x: auto; font-size: 13.5px; margin: 8px 0 0; color: var(--text); }
+  code { font-family: ui-monospace, "SF Mono", "Cascadia Code", Consolas, monospace; }
+  .os { color: var(--faint); font-size: 13px; margin-top: 14px; }
+
+  footer { margin-top: 80px; border-top: 1px solid var(--panel-line); padding: 32px 0 48px; color: var(--faint); font-size: 14px; }
+  footer .wrap { display: flex; flex-wrap: wrap; gap: 18px 28px; align-items: center; }
+  footer .links { display: flex; flex-wrap: wrap; gap: 18px; }
+  footer .support { margin-left: auto; display: flex; gap: 10px; }
+  .pill { border: 1px solid var(--panel-line); border-radius: 999px; padding: 7px 14px; color: var(--text); }
+  .pill.sp { border-color: rgba(234, 74, 170, 0.5); }
+  .pill.pa { border-color: rgba(249, 104, 84, 0.5); }
+
+  @media (max-width: 860px) {
+    nav { display: none; }
+    .features, .reqs, .tools { grid-template-columns: 1fr 1fr; }
+    .grid { grid-template-columns: repeat(2, 1fr); }
+    .two { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 560px) {
+    .features, .reqs, .tools { grid-template-columns: 1fr; }
+    .tabs button { padding: 8px 12px; font-size: 14px; }
+    table tr:first-child { display: none; }
+    table tr { display: block; padding: 12px 0; border-bottom: 1px solid var(--panel-line); }
+    table tr:last-child { border-bottom: 0; }
+    table td { display: block; border: 0; padding: 2px 4px; white-space: normal; }
+    footer .support { margin-left: 0; }
+  }
+</style>
+</head>
+<body>
+<div class="backdrop"></div>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#"><img src="icon.png" alt="">Fractique</a>
+    <nav>
+      <a href="#gallery"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.09-3.09a2 2 0 0 0-2.82 0L6 21"/></svg>Gallery</a>
+      <a href="#features"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.94 15.5A2 2 0 0 0 8.5 14.06l-6.14-1.58a.5.5 0 0 1 0-.96L8.5 9.94A2 2 0 0 0 9.94 8.5l1.58-6.14a.5.5 0 0 1 .96 0L14.06 8.5A2 2 0 0 0 15.5 9.94l6.14 1.58a.5.5 0 0 1 0 .96L15.5 14.06a2 2 0 0 0-1.44 1.44l-1.58 6.14a.5.5 0 0 1-.96 0z"/></svg>Features</a>
+      <a href="#platforms"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="14" height="10" rx="2"/><path d="M6 18h6M9 14v4"/><rect x="16" y="9" width="6" height="11" rx="1.5"/></svg>Platforms</a>
+      <a href="#safety"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg>Safe download</a>
+      <a href="https://github.com/tarpetos/fractique"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2.2c-3.3.7-4-1.4-4-1.4-.6-1.4-1.4-1.8-1.4-1.8-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1.1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.6 18.3 5 18.3 5c.6 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5z"/></svg>GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="hero">
+    <img class="logo" src="icon.png" alt="Fractique">
+    <h1>Fractal wallpapers<br>for every screen.</h1>
+    <p class="lead">Glowing fractal flames, the Mandelbrot set and 23 other kinds of fractals, and calm wallpapers in light and dark. Pick a preset or roll a random one, then save it at the exact size of your phone, tablet or monitor.</p>
+    <div class="chips">
+      <span class="chip">No account</span><span class="chip">Works offline</span><span class="chip">15 languages</span><span class="chip">Free for personal use</span>
+    </div>
+
+    <div class="download" id="download">
+      <a class="btn" id="main-btn" href="https://github.com/tarpetos/fractique/releases/latest">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
+        <span id="main-label">Download Fractique</span>
+      </a>
+      <div class="meta" id="main-meta">Windows, macOS, Linux, Android, iPhone and iPad</div>
+      <div class="support-row">
+        <a class="sbtn sp" href="https://github.com/sponsors/tarpetos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7z"/></svg>GitHub Sponsors</a>
+        <a class="sbtn pa" href="https://patreon.com/tarpetos"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="14.6" cy="9.6" r="6.6"/><rect x="2.4" y="3" width="3.4" height="18" rx="0.6"/></svg>Patreon</a>
+      </div>
+      <div class="others" id="others">
+        <a data-asset="Fractique_|_x64.exe" href="https://github.com/tarpetos/fractique/releases/latest">Windows<span>.exe, portable</span></a>
+        <a data-asset="Fractique_|.dmg" href="https://github.com/tarpetos/fractique/releases/latest">macOS<span>.dmg, Intel and Apple Silicon</span></a>
+        <a data-asset="Fractique_|.AppImage" href="https://github.com/tarpetos/fractique/releases/latest">Linux<span>.AppImage</span></a>
+        <a data-asset="Fractique_|.deb" href="https://github.com/tarpetos/fractique/releases/latest">Debian, Ubuntu<span>.deb</span></a>
+        <a data-asset="Fractique_|.apk" href="https://github.com/tarpetos/fractique/releases/latest">Android<span>.apk</span></a>
+        <a href="https://apps.apple.com/app/fractique/id6836122841">iPhone, iPad, Mac<span>App Store</span></a>
+      </div>
+    </div>
+
+    <div class="shot"><iframe src="https://www.youtube-nocookie.com/embed/z7EAQGUys8U" title="Fractique: fractal wallpapers for every screen" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen loading="lazy"></iframe></div>
+  </div>
+
+  <section id="gallery">
+    <h2>Gallery</h2>
+    <p class="sub">Every picture here was made by Fractique and is kept as a small <code>.frcq</code> file that renders it again at any size.</p>
+    <div class="tabs" role="tablist">
+      <button role="tab" aria-selected="true" data-tab="flames">Flames</button>
+      <button role="tab" aria-selected="false" data-tab="fractals">Fractals</button>
+      <button role="tab" aria-selected="false" data-tab="isometric">Solids</button>
+      <button role="tab" aria-selected="false" data-tab="wallpapers">Wallpapers</button>
+    </div>
+    <div class="grid" data-grid="flames">
+      <figure><img loading="lazy" src="gallery/flames/001-phoenix-flare.webp" alt="Phoenix Flare"><figcaption>Phoenix Flare</figcaption></figure>
+      <figure><img loading="lazy" src="gallery/flames/004-nautilus-frost.webp" alt="Nautilus Frost"><figcaption>Nautilus Frost</figcaption></figure>
+      <figure><img loading="lazy" src="gallery/flames/007-mint-whirlpool.webp" alt="Mint Whirlpool"><figcaption>Mint Whirlpool</figcaption></figure>
+      <figure><img loading="lazy" src="gallery/flames/010-pink-dandelion.webp" alt="Pink Dandelion"><figcaption>Pink Dandelion</figcaption></figure>
+      <figure><img loading="lazy" src="gallery/flames/017-orchid-rosette.webp" alt="Orchid Rosette"><figcaption>Orchid Rosette</figcaption></figure>
+      <figure><img loading="lazy" src="gallery/flames/021-fern-braid.webp" alt="Fern Braid"><figcaption>Fern Braid</figcaption></figure>
+      <figure><img loading="lazy" src="gallery/flames/025-copper-star.webp" alt="Copper Star"><figcaption>Copper Star</figcaption></figure>
+      <figure><img loading="lazy" src="gallery/flames/039-gold-wave.webp" alt="Gold Wave"><figcaption>Gold Wave</figcaption></figure>
+    </div>
+    <div class="grid" data-grid="fractals" hidden>
+      <figure><img loading="lazy" src="gallery/fractals/F002-teal-maelstrom.webp" alt="Teal Maelstrom"><figcaption>Teal Maelstrom</figcaption></figure>
+      <figure><img loading="lazy" src="gallery/fractals/F006-lotus-buddha.webp" alt="Lotus Buddha"><figcaption>Lotus Buddha</figcaption></figure>
+      <figure><img loading="lazy" src="gallery/fractals/F010-marble-gasket.webp" alt="Marble Gasket"><figcaption>Marble Gasket</figcaption></figure>
+      <figure><img loading="lazy" src="gallery/fractals/F012-copper-vault.webp" alt="Copper Vault"><figcaption>Copper Vault</figcaption></figure>
+      <figure><img loading="lazy" src="gallery/fractals/F013-frost-whirlpools.webp" alt="Frost Whirlpools"><figcaption>Frost Whirlpools</figcaption></figure>
+      <figure><img loading="lazy" src="gallery/fractals/F019-midnight-armada.webp" alt="Midnight Armada"><figcaption>Midnight Armada</figcaption></figure>
+      <figure><img loading="lazy" src="gallery/fractals/F029-opal-shell.webp" alt="Opal Shell"><figcaption>Opal Shell</figcaption></figure>
+      <figure><img loading="lazy" src="gallery/fractals/F035-lime-twins.webp" alt="Lime Twins"><figcaption>Lime Twins</figcaption></figure>
+    </div>
+    <div class="grid" data-grid="isometric" hidden>
+      <figure><img loading="lazy" src="gallery/isometric/I006-lilac-forge.webp" alt="Lilac Forge"><figcaption>Lilac Forge</figcaption></figure>
+      <figure><img loading="lazy" src="gallery/isometric/I010-amethyst-palace.webp" alt="Amethyst Palace"><figcaption>Amethyst Palace</figcaption></figure>
+      <figure><img loading="lazy" src="gallery/isometric/I012-pale-hall.webp" alt="Pale Hall"><figcaption>Pale Hall</figcaption></figure>
+      <figure><img loading="lazy" src="gallery/isometric/I015-garnet-cubes.webp" alt="Garnet Cubes"><figcaption>Garnet Cubes</figcaption></figure>
+      <figure><img loading="lazy" src="gallery/isometric/I017-golden-keep.webp" alt="Golden Keep"><figcaption>Golden Keep</figcaption></figure>
+      <figure><img loading="lazy" src="gallery/isometric/I021-lagoon-mandala.webp" alt="Lagoon Mandala"><figcaption>Lagoon Mandala</figcaption></figure>
+      <figure><img loading="lazy" src="gallery/isometric/I029-bronze-courtyard.webp" alt="Bronze Courtyard"><figcaption>Bronze Courtyard</figcaption></figure>
+      <figure><img loading="lazy" src="gallery/isometric/I033-sunset-stack.webp" alt="Sunset Stack"><figcaption>Sunset Stack</figcaption></figure>
+    </div>
+    <div class="grid" data-grid="wallpapers" hidden>
+      <figure><img loading="lazy" src="gallery/wallpapers/W001-pink-lotus.webp" alt="Pink Lotus"><figcaption>Pink Lotus</figcaption></figure>
+      <figure><img loading="lazy" src="gallery/wallpapers/W002-teal-ribbons.webp" alt="Teal Ribbons"><figcaption>Teal Ribbons</figcaption></figure>
+      <figure><img loading="lazy" src="gallery/wallpapers/W004-ember-discs.webp" alt="Ember Discs"><figcaption>Ember Discs</figcaption></figure>
+      <figure><img loading="lazy" src="gallery/wallpapers/W007-jade-arcs.webp" alt="Jade Arcs"><figcaption>Jade Arcs</figcaption></figure>
+      <figure><img loading="lazy" src="gallery/wallpapers/W014-golden-starflower.webp" alt="Golden Starflower"><figcaption>Golden Starflower</figcaption></figure>
+      <figure><img loading="lazy" src="gallery/wallpapers/W019-pink-moonrise.webp" alt="Pink Moonrise"><figcaption>Pink Moonrise</figcaption></figure>
+      <figure><img loading="lazy" src="gallery/wallpapers/W024-jade-ribbons.webp" alt="Jade Ribbons"><figcaption>Jade Ribbons</figcaption></figure>
+      <figure><img loading="lazy" src="gallery/wallpapers/W028-rosewood-waterlily.webp" alt="Rosewood Waterlily"><figcaption>Rosewood Waterlily</figcaption></figure>
+    </div>
+    <p class="note">Four hundred pictures with their files: <a href="https://github.com/tarpetos/fractique/tree/master/docs/gallery">the full gallery on GitHub</a>.</p>
+  </section>
+
+  <section id="features">
+    <h2>What it does</h2>
+    <p class="sub">Three tabs, each with its own picture: Flames, Fractals and Shapes. Every seed is a new picture, and the same seed is the same picture on every system.</p>
+    <div class="features">
+      <div class="panel"><div class="ico">✺</div><h3>Fractal flames</h3><p>The glowing, wispy kind made of thin curves and soft light. 30 presets, 49 variations, up to 16 layers with their own colors.</p></div>
+      <div class="panel"><div class="ico">◎</div><h3>20 kinds in the plane</h3><p>Mandelbrot, Julia, Burning Ship, Newton, the Buddhabrot, strange attractors, the Apollonian gasket and more, each with presets.</p></div>
+      <div class="panel"><div class="ico">◆</div><h3>Solids in 3D</h3><p>The Mandelbulb, the Mandelbox and the Menger sponge with light, shadows and fog. Turn around them or go inside.</p></div>
+      <div class="panel"><div class="ico">▤</div><h3>Calm wallpapers</h3><p>Flat sheets with lit edges and soft shadows: 23 layouts and 11 materials, each in a light and a dark version.</p></div>
+      <div class="panel"><div class="ico">⤢</div><h3>Any size</h3><p>The size of your screen, one of 61 listed screens, or any width and height up to 16384 pixels. Deep zoom with a drag, a wheel or a pinch.</p></div>
+      <div class="panel"><div class="ico">⟳</div><h3>Random and Mutate</h3><p>Roll a random picture, then Mutate makes variants of the one you like. A <code>.frcq</code> file keeps it to open again later.</p></div>
+    </div>
+  </section>
+
+  <section id="platforms">
+    <h2>Platforms</h2>
+    <p class="sub">One app on every system. The graphics card draws the preview where it is faster; without one the processor does it all, and exports always come out the same.</p>
+    <div class="panel">
+      <table>
+        <tr><th>System</th><th>Download</th><th>Notes</th></tr>
+        <tr><td><b>Windows</b> x64</td><td>.exe</td><td>One portable file that updates itself.</td></tr>
+        <tr><td><b>macOS</b> Intel and Apple Silicon</td><td>.dmg</td><td>One universal app. Also on the App Store.</td></tr>
+        <tr><td><b>Linux</b> x64</td><td>.AppImage, .deb</td><td>Updates from a window in the app.</td></tr>
+        <tr><td><b>Android</b></td><td>.apk</td><td>A phone screen of its own: one button makes a new picture, a swipe goes to the next.</td></tr>
+        <tr><td><b>iPhone, iPad, Mac</b></td><td><a href="https://apps.apple.com/app/fractique/id6836122841">App Store</a></td><td>Three pictures a day for free; Fractique Pro, one purchase for all three, for more.</td></tr>
+      </table>
+    </div>
+    <div class="reqs">
+      <div class="panel"><b>No graphics card needed</b><span>It helps where there is one; the processor alone is enough.</span></div>
+      <div class="panel"><b>About 20 MB</b><span>to download on the computer; no models, no extra downloads.</span></div>
+      <div class="panel"><b>Up to 16K</b><span>From a watch face to a 16K monitor, at three higher quality levels.</span></div>
+    </div>
+
+    <h3 style="margin:40px 0 14px;font-size:20px">For the command line and AI agents</h3>
+    <div class="tools">
+      <div class="panel"><h3><code>fractique</code></h3><p>Renders flames, fractals and wallpapers to PNG, makes random scenes and variants, converts <code>.flame</code> files.</p>
+        <div class="others"><a data-asset="fractique-cli_|_x64.exe" href="https://github.com/tarpetos/fractique/releases/latest">Windows</a><a data-asset="fractique-cli_|-macos.tar.gz" href="https://github.com/tarpetos/fractique/releases/latest">macOS</a><a data-asset="fractique-cli_|-linux.tar.gz" href="https://github.com/tarpetos/fractique/releases/latest">Linux</a></div></div>
+      <div class="panel"><h3><code>fractique-mcp</code></h3><p>An MCP server: an AI agent makes, changes and renders scenes. <a href="https://github.com/tarpetos/fractique/blob/master/docs/mcp.md">How to connect</a>.</p>
+        <div class="others"><a data-asset="fractique-mcp_|_x64.exe" href="https://github.com/tarpetos/fractique/releases/latest">Windows</a><a data-asset="fractique-mcp_|-macos.tar.gz" href="https://github.com/tarpetos/fractique/releases/latest">macOS</a><a data-asset="fractique-mcp_|-linux.tar.gz" href="https://github.com/tarpetos/fractique/releases/latest">Linux</a></div></div>
+      <div class="panel"><h3><code>fractique-server</code></h3><p>An HTTP API with a render queue and limits, MCP at <code>/mcp</code>, and the web app. <a href="https://github.com/tarpetos/fractique/blob/master/docs/server.md">Docker too</a>.</p>
+        <div class="others"><a data-asset="fractique-server_|_x64.exe" href="https://github.com/tarpetos/fractique/releases/latest">Windows</a><a data-asset="fractique-server_|-macos.tar.gz" href="https://github.com/tarpetos/fractique/releases/latest">macOS</a><a data-asset="fractique-server_|-linux.tar.gz" href="https://github.com/tarpetos/fractique/releases/latest">Linux</a></div></div>
+    </div>
+  </section>
+
+  <section id="safety">
+    <h2>Safe download</h2>
+    <p class="sub">Fractique is downloaded only from this page, from <a href="https://github.com/tarpetos/fractique/releases">GitHub Releases</a> and from the App Store. Every release lists the SHA-256 checksum of each file in <code>SHA256SUMS.txt</code>; compare it with your download. Updates from inside the app check a signature before they install.</p>
+    <div class="two">
+      <div class="panel">
+        <b>Windows</b> (PowerShell, in the download folder)
+        <pre><code>Get-FileHash .\Fractique_*_x64.exe</code></pre>
+        <b style="display:block;margin-top:14px">macOS</b>
+        <pre><code>shasum -a 256 Fractique_*.dmg</code></pre>
+      </div>
+      <div class="panel">
+        <b>Linux</b> (with SHA256SUMS.txt in the same folder)
+        <pre><code>sha256sum --ignore-missing -c SHA256SUMS.txt</code></pre>
+        <p class="os">The number printed on Windows and macOS must equal the line for that file in SHA256SUMS.txt; on Linux the command prints OK.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="links">
+      <a href="https://github.com/tarpetos/fractique">GitHub</a>
+      <a href="https://github.com/tarpetos/fractique/blob/master/docs/usage.md">How to use it</a>
+      <a href="https://github.com/tarpetos/fractique/releases">All releases</a>
+      <a href="https://github.com/tarpetos/fractique/issues">Report a bug</a>
+      <a href="https://github.com/tarpetos/fractique/blob/master/LICENSE.md">Licence</a>
+    </div>
+    <div class="support">
+      <a class="pill sp" href="https://github.com/sponsors/tarpetos">♥ GitHub Sponsors</a>
+      <a class="pill pa" href="https://patreon.com/tarpetos">Patreon</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+(() => {
+  const tabs = [...document.querySelectorAll(".tabs button")];
+  for (const tab of tabs) {
+    tab.addEventListener("click", () => {
+      for (const t of tabs) t.setAttribute("aria-selected", String(t === tab));
+      for (const g of document.querySelectorAll(".grid")) g.hidden = g.dataset.grid !== tab.dataset.tab;
+    });
+  }
+})();
+</script>
+<script>
+(() => {
+  const ua = navigator.userAgent;
+  const ios = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+  const os = ios ? "ios" : /Android/.test(ua) ? "android" : /Windows/.test(ua) ? "windows" : /Mac OS X|Macintosh/.test(ua) ? "mac" : /Linux|X11/.test(ua) ? "linux" : null;
+  const wanted = {
+    windows: ["Fractique_|_x64.exe", "Download for Windows"],
+    mac: ["Fractique_|.dmg", "Download for macOS"],
+    linux: ["Fractique_|.AppImage", "Download for Linux"],
+    android: ["Fractique_|.apk", "Download for Android"],
+    ios: [null, "Get it on the App Store"],
+  }[os];
+  const btn = document.getElementById("main-btn");
+  if (wanted) document.getElementById("main-label").textContent = wanted[1];
+  if (os === "ios") {
+    btn.href = "https://apps.apple.com/app/fractique/id6836122841";
+    document.getElementById("main-meta").textContent = "iPhone and iPad · other systems below";
+    return;
+  }
+  const mb = (n) => `${Math.round(n / 1048576)} MB`;
+  fetch("https://api.github.com/repos/tarpetos/fractique/releases/latest")
+    .then((r) => (r.ok ? r.json() : Promise.reject()))
+    .then((rel) => {
+      const find = (key) => {
+        const [start, end] = key.split("|");
+        return rel.assets.find((a) => a.name.startsWith(start) && a.name.endsWith(end));
+      };
+      for (const a of document.querySelectorAll("a[data-asset]")) {
+        const asset = find(a.dataset.asset);
+        if (asset) a.href = asset.browser_download_url;
+      }
+      const main = wanted && find(wanted[0]);
+      if (main) {
+        btn.href = main.browser_download_url;
+        document.getElementById("main-meta").textContent = `${rel.tag_name} · ${mb(main.size)} · other systems below`;
+      } else {
+        document.getElementById("main-meta").textContent = `${rel.tag_name} for Windows, macOS, Linux, Android, iPhone and iPad`;
+      }
+    })
+    .catch(() => {});
+})();
+</script>
+</body>
+</html>
