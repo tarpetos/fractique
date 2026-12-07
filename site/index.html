@@ -295,7 +295,7 @@
       <table>
         <tr><th>System</th><th>Download</th><th>Notes</th></tr>
         <tr><td><b>Windows</b> x64</td><td>.exe</td><td>One portable file that updates itself.</td></tr>
-        <tr><td><b>macOS</b> Intel and Apple Silicon</td><td>.dmg</td><td>One universal app. Also on the App Store.</td></tr>
+        <tr><td><b>macOS</b> Intel and Apple Silicon</td><td>.dmg, <a href="https://apps.apple.com/app/fractique/id6836122841">App Store</a></td><td>One universal app.</td></tr>
         <tr><td><b>Linux</b> x64</td><td>.AppImage, .deb</td><td>Updates from a window in the app.</td></tr>
         <tr><td><b>Android</b></td><td>.apk</td><td>A phone screen of its own: one button makes a new picture, a swipe goes to the next.</td></tr>
         <tr><td><b>iPhone, iPad, Mac</b></td><td><a href="https://apps.apple.com/app/fractique/id6836122841">App Store</a></td><td>Three pictures a day for free; Fractique Pro, one purchase for all three, for more.</td></tr>
@@ -343,6 +343,7 @@
       <a href="https://github.com/tarpetos/fractique">GitHub</a>
       <a href="https://github.com/tarpetos/fractique/blob/master/docs/usage.md">How to use it</a>
       <a href="https://github.com/tarpetos/fractique/releases">All releases</a>
+      <a href="https://apps.apple.com/app/fractique/id6836122841">App Store</a>
       <a href="https://github.com/tarpetos/fractique/issues">Report a bug</a>
       <a href="https://github.com/tarpetos/fractique/blob/master/LICENSE.md">Licence</a>
     </div>
@@ -371,17 +372,17 @@
   const os = ios ? "ios" : /Android/.test(ua) ? "android" : /Windows/.test(ua) ? "windows" : /Mac OS X|Macintosh/.test(ua) ? "mac" : /Linux|X11/.test(ua) ? "linux" : null;
   const wanted = {
     windows: ["Fractique_|_x64.exe", "Download for Windows"],
-    mac: ["Fractique_|.dmg", "Download for macOS"],
+    mac: [null, "Get it on the Mac App Store"],
     linux: ["Fractique_|.AppImage", "Download for Linux"],
     android: ["Fractique_|.apk", "Download for Android"],
     ios: [null, "Get it on the App Store"],
   }[os];
+  const appStore = os === "ios" || os === "mac";
   const btn = document.getElementById("main-btn");
   if (wanted) document.getElementById("main-label").textContent = wanted[1];
-  if (os === "ios") {
+  if (appStore) {
     btn.href = "https://apps.apple.com/app/fractique/id6836122841";
-    document.getElementById("main-meta").textContent = "iPhone and iPad · other systems below";
-    return;
+    document.getElementById("main-meta").textContent = os === "mac" ? "Mac, iPhone and iPad · the .dmg and other systems below" : "iPhone, iPad and Mac · other systems below";
   }
   const mb = (n) => `${Math.round(n / 1048576)} MB`;
   fetch("https://api.github.com/repos/tarpetos/fractique/releases/latest")
@@ -395,6 +396,7 @@
         const asset = find(a.dataset.asset);
         if (asset) a.href = asset.browser_download_url;
       }
+      if (appStore) return;
       const main = wanted && find(wanted[0]);
       if (main) {
         btn.href = main.browser_download_url;
