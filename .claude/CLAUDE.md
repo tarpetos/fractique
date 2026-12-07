@@ -92,5 +92,5 @@ is stable, not that it is good.
 | `docs/gallery/` (`flames/`, `fractals/`, `isometric/`, `wallpapers/`, a `README.md` in each and one in front), `tools/gallery/make_gallery.py` | A hundred flames, a hundred fractals (`F...`), a hundred isometric fractals (`I...`) and a hundred wallpapers (`W...`) as `.frcq` files beside their pictures; the script makes the pictures and the five pages from the files ("The gallery" in `docs/usage.md`) |
 | `.claude/app-store-release.md` | What a release to the App Store needs: identifiers, commands, sizes, the owner's choices. A store gets a build of a tag, after the tag |
 | `store/listing/`, `tools/store/check_listing.py` | The App Store texts in the 15 languages, one file per store locale, and the check of their lengths |
-| `site/`, `.github/workflows/pages.yml` | The project page (`index.html` and its blurred background), published with GitHub Pages together with the icon and the gallery pictures; served at hevlich.com/fractique |
+| `site/`, `.github/workflows/pages.yml` | The project page (`index.html`, its blurred background and `sitemap.xml`), published with GitHub Pages together with the icon and the gallery pictures; served at hevlich.com/fractique |
 | `docs/roadmap.md` | What is done and what comes next |
