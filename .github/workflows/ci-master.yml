@@ -23,7 +23,14 @@ jobs:
           REPO: ${{ github.repository }}
           SHA: ${{ github.sha }}
         run: |
-          head=$(gh api "repos/$REPO/commits/$SHA/pulls" --jq 'map(select(.merged_at != null)) | first | .head.sha // empty')
+          # Seconds after a merge, commits/$SHA/pulls can still be empty: the number in the squash title comes first.
+          number=$(gh api "repos/$REPO/commits/$SHA" --jq '.commit.message | split("\n")[0]' | sed -nE 's/.*\(#([0-9]+)\)$/\1/p')
+          if [ -n "$number" ]; then
+            head=$(gh api "repos/$REPO/pulls/$number" --jq "select(.merge_commit_sha == \"$SHA\") | .head.sha")
+          fi
+          if [ -z "${head:-}" ]; then
+            head=$(gh api "repos/$REPO/commits/$SHA/pulls" --jq 'map(select(.merged_at != null)) | first | .head.sha // empty')
+          fi
           head=${head:-$SHA}
           echo "Checks of $head"
           runs=$(gh api --paginate "repos/$REPO/actions/runs?head_sha=$head&event=pull_request&per_page=100" \
