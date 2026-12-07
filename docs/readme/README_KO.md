@@ -9,6 +9,8 @@
     <a href="https://github.com/tarpetos/fractique/releases/latest"><img src="https://img.shields.io/github/v/release/tarpetos/fractique?label=%EB%A6%B4%EB%A6%AC%EC%8A%A4&color=e8743b" alt="최신 릴리스"></a>
     <a href="https://github.com/tarpetos/fractique/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/tarpetos/fractique/ci-master.yml?branch=master&label=CI&logo=github" alt="CI"></a>
     <a href="https://github.com/tarpetos/fractique/releases"><img src="https://img.shields.io/github/downloads/tarpetos/fractique/total?label=%EB%8B%A4%EC%9A%B4%EB%A1%9C%EB%93%9C" alt="다운로드"></a>
+    <a href="https://github.com/sponsors/tarpetos"><img src="https://img.shields.io/github/sponsors/tarpetos?label=%ED%9B%84%EC%9B%90&logo=githubsponsors&color=ea4aaa" alt="후원"></a>
+    <a href="https://tarpetos.github.io/fractique/"><img src="https://img.shields.io/static/v1?label=%EC%9B%B9%EC%82%AC%EC%9D%B4%ED%8A%B8&message=tarpetos.github.io%2Ffractique&color=5faaf0" alt="웹사이트: tarpetos.github.io/fractique"></a>
   </p>
   <p>
     <a href="https://apps.apple.com/app/fractique/id6836122841"><img src="../../assets/badges/app-store-ko-kr.svg" alt="App Store에서 다운로드" height="48"></a>
