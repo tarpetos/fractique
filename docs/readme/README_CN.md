@@ -9,6 +9,8 @@
     <a href="https://github.com/tarpetos/fractique/releases/latest"><img src="https://img.shields.io/github/v/release/tarpetos/fractique?label=%E7%89%88%E6%9C%AC&color=e8743b" alt="最新版本"></a>
     <a href="https://github.com/tarpetos/fractique/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/tarpetos/fractique/ci-master.yml?branch=master&label=CI&logo=github" alt="CI"></a>
     <a href="https://github.com/tarpetos/fractique/releases"><img src="https://img.shields.io/github/downloads/tarpetos/fractique/total?label=%E4%B8%8B%E8%BD%BD" alt="下载"></a>
+    <a href="https://github.com/sponsors/tarpetos"><img src="https://img.shields.io/github/sponsors/tarpetos?label=%E8%B5%9E%E5%8A%A9&logo=githubsponsors&color=ea4aaa" alt="赞助"></a>
+    <a href="https://tarpetos.github.io/fractique/"><img src="https://img.shields.io/static/v1?label=%E7%BD%91%E7%AB%99&message=tarpetos.github.io%2Ffractique&color=5faaf0" alt="网站: tarpetos.github.io/fractique"></a>
   </p>
   <p>
     <a href="https://apps.apple.com/app/fractique/id6836122841"><img src="../../assets/badges/app-store-zh-cn.svg" alt="在 App Store 下载" height="48"></a>

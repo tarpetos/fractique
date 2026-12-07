@@ -9,6 +9,8 @@
     <a href="https://github.com/tarpetos/fractique/releases/latest"><img src="https://img.shields.io/github/v/release/tarpetos/fractique?label=Version&color=e8743b" alt="Neueste Version"></a>
     <a href="https://github.com/tarpetos/fractique/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/tarpetos/fractique/ci-master.yml?branch=master&label=CI&logo=github" alt="CI"></a>
     <a href="https://github.com/tarpetos/fractique/releases"><img src="https://img.shields.io/github/downloads/tarpetos/fractique/total?label=Downloads" alt="Downloads"></a>
+    <a href="https://github.com/sponsors/tarpetos"><img src="https://img.shields.io/github/sponsors/tarpetos?label=Sponsor&logo=githubsponsors&color=ea4aaa" alt="Sponsor"></a>
+    <a href="https://tarpetos.github.io/fractique/"><img src="https://img.shields.io/static/v1?label=Website&message=tarpetos.github.io%2Ffractique&color=5faaf0" alt="Website: tarpetos.github.io/fractique"></a>
   </p>
   <p>
     <a href="https://apps.apple.com/app/fractique/id6836122841"><img src="../../assets/badges/app-store-de-de.svg" alt="Laden im App Store" height="48"></a>
