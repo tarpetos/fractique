@@ -10,7 +10,7 @@
     <a href="https://github.com/tarpetos/fractique/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/tarpetos/fractique/ci-master.yml?branch=master&label=CI&logo=github" alt="CI"></a>
     <a href="https://github.com/tarpetos/fractique/releases"><img src="https://img.shields.io/github/downloads/tarpetos/fractique/total?label=%D0%B7%D0%B0%D0%B3%D1%80%D1%83%D0%B7%D0%BA%D0%B8" alt="Загрузки"></a>
     <a href="https://github.com/sponsors/tarpetos"><img src="https://img.shields.io/github/sponsors/tarpetos?label=%D1%81%D0%BF%D0%BE%D0%BD%D1%81%D0%BE%D1%80&logo=githubsponsors&color=ea4aaa" alt="Спонсор"></a>
-    <a href="https://tarpetos.github.io/fractique/"><img src="https://img.shields.io/static/v1?label=%D1%81%D0%B0%D0%B9%D1%82&message=tarpetos.github.io%2Ffractique&color=5faaf0" alt="сайт: tarpetos.github.io/fractique"></a>
+    <a href="https://hevlich.com/fractique/"><img src="https://img.shields.io/static/v1?label=%D1%81%D0%B0%D0%B9%D1%82&message=hevlich.com%2Ffractique&color=5faaf0" alt="сайт: hevlich.com/fractique"></a>
   </p>
   <p>
     <a href="https://apps.apple.com/app/fractique/id6836122841"><img src="../../assets/badges/app-store-ru-ru.svg" alt="Загрузите в App Store" height="48"></a>

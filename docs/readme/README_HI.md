@@ -10,7 +10,7 @@
     <a href="https://github.com/tarpetos/fractique/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/tarpetos/fractique/ci-master.yml?branch=master&label=CI&logo=github" alt="CI"></a>
     <a href="https://github.com/tarpetos/fractique/releases"><img src="https://img.shields.io/github/downloads/tarpetos/fractique/total?label=%E0%A4%A1%E0%A4%BE%E0%A4%89%E0%A4%A8%E0%A4%B2%E0%A5%8B%E0%A4%A1" alt="डाउनलोड"></a>
     <a href="https://github.com/sponsors/tarpetos"><img src="https://img.shields.io/github/sponsors/tarpetos?label=%E0%A4%AA%E0%A5%8D%E0%A4%B0%E0%A4%BE%E0%A4%AF%E0%A5%8B%E0%A4%9C%E0%A4%95&logo=githubsponsors&color=ea4aaa" alt="प्रायोजक"></a>
-    <a href="https://tarpetos.github.io/fractique/"><img src="https://img.shields.io/static/v1?label=%E0%A4%B5%E0%A5%87%E0%A4%AC%E0%A4%B8%E0%A4%BE%E0%A4%87%E0%A4%9F&message=tarpetos.github.io%2Ffractique&color=5faaf0" alt="वेबसाइट: tarpetos.github.io/fractique"></a>
+    <a href="https://hevlich.com/fractique/"><img src="https://img.shields.io/static/v1?label=%E0%A4%B5%E0%A5%87%E0%A4%AC%E0%A4%B8%E0%A4%BE%E0%A4%87%E0%A4%9F&message=hevlich.com%2Ffractique&color=5faaf0" alt="वेबसाइट: hevlich.com/fractique"></a>
   </p>
   <p>
     <a href="https://apps.apple.com/app/fractique/id6836122841"><img src="../../assets/badges/app-store-en-us.svg" alt="App Store से डाउनलोड करें" height="48"></a>

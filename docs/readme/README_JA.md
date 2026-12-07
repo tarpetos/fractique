@@ -10,7 +10,7 @@
     <a href="https://github.com/tarpetos/fractique/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/tarpetos/fractique/ci-master.yml?branch=master&label=CI&logo=github" alt="CI"></a>
     <a href="https://github.com/tarpetos/fractique/releases"><img src="https://img.shields.io/github/downloads/tarpetos/fractique/total?label=%E3%83%80%E3%82%A6%E3%83%B3%E3%83%AD%E3%83%BC%E3%83%89" alt="ダウンロード"></a>
     <a href="https://github.com/sponsors/tarpetos"><img src="https://img.shields.io/github/sponsors/tarpetos?label=%E3%82%B9%E3%83%9D%E3%83%B3%E3%82%B5%E3%83%BC&logo=githubsponsors&color=ea4aaa" alt="スポンサー"></a>
-    <a href="https://tarpetos.github.io/fractique/"><img src="https://img.shields.io/static/v1?label=%E3%82%A6%E3%82%A7%E3%83%96%E3%82%B5%E3%82%A4%E3%83%88&message=tarpetos.github.io%2Ffractique&color=5faaf0" alt="ウェブサイト: tarpetos.github.io/fractique"></a>
+    <a href="https://hevlich.com/fractique/"><img src="https://img.shields.io/static/v1?label=%E3%82%A6%E3%82%A7%E3%83%96%E3%82%B5%E3%82%A4%E3%83%88&message=hevlich.com%2Ffractique&color=5faaf0" alt="ウェブサイト: hevlich.com/fractique"></a>
   </p>
   <p>
     <a href="https://apps.apple.com/app/fractique/id6836122841"><img src="../../assets/badges/app-store-ja-jp.svg" alt="App Storeからダウンロード" height="48"></a>
