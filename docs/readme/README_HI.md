@@ -6,10 +6,10 @@
     <a href="README_CN.md">简体中文</a> · <a href="README_PT.md">Português</a> · <a href="README_KO.md">한국어</a> · <strong>हिन्दी</strong> · <a href="README_TR.md">Türkçe</a> · <a href="README_PL.md">Polski</a> · <a href="README_ID.md">Bahasa Indonesia</a>
   </sub></p>
   <p>
-    <a href="https://github.com/tarpetos/fractique/releases/latest"><img src="https://img.shields.io/github/v/release/tarpetos/fractique?label=%E0%A4%B0%E0%A4%BF%E0%A4%B2%E0%A5%80%E0%A4%9C%E0%A4%BC&color=e8743b" alt="नवीनतम रिलीज़"></a>
-    <a href="https://github.com/tarpetos/fractique/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/tarpetos/fractique/ci-master.yml?branch=master&label=CI&logo=github" alt="CI"></a>
-    <a href="https://github.com/tarpetos/fractique/releases"><img src="https://img.shields.io/endpoint?url=https%3A%2F%2Ftarpetos.github.io%2Ffractique%2Fdownloads.json&label=%E0%A4%A1%E0%A4%BE%E0%A4%89%E0%A4%A8%E0%A4%B2%E0%A5%8B%E0%A4%A1" alt="डाउनलोड"></a>
-    <a href="https://github.com/sponsors/tarpetos"><img src="https://img.shields.io/github/sponsors/tarpetos?label=%E0%A4%AA%E0%A5%8D%E0%A4%B0%E0%A4%BE%E0%A4%AF%E0%A5%8B%E0%A4%9C%E0%A4%95&logo=githubsponsors&color=ea4aaa" alt="प्रायोजक"></a>
+    <a href="https://github.com/tarpetos/fractique/releases/latest"><img src="https://tarpetos.github.io/fractique/badges/release-hi.svg?label=%E0%A4%B0%E0%A4%BF%E0%A4%B2%E0%A5%80%E0%A4%9C%E0%A4%BC" alt="नवीनतम रिलीज़"></a>
+    <a href="https://github.com/tarpetos/fractique/actions/workflows/ci.yml"><img src="https://github.com/tarpetos/fractique/actions/workflows/ci-master.yml/badge.svg?branch=master" alt="CI"></a>
+    <a href="https://github.com/tarpetos/fractique/releases"><img src="https://tarpetos.github.io/fractique/badges/downloads-hi.svg?label=%E0%A4%A1%E0%A4%BE%E0%A4%89%E0%A4%A8%E0%A4%B2%E0%A5%8B%E0%A4%A1" alt="डाउनलोड"></a>
+    <a href="https://github.com/sponsors/tarpetos"><img src="https://img.shields.io/badge/%E0%A4%AA%E0%A5%8D%E0%A4%B0%E0%A4%BE%E0%A4%AF%E0%A5%8B%E0%A4%9C%E0%A4%95-%E2%9D%A4-ea4aaa?logo=githubsponsors" alt="प्रायोजक"></a>
     <a href="https://hevlich.com/fractique/"><img src="https://img.shields.io/static/v1?label=%E0%A4%B5%E0%A5%87%E0%A4%AC%E0%A4%B8%E0%A4%BE%E0%A4%87%E0%A4%9F&message=hevlich.com%2Ffractique&color=5faaf0" alt="वेबसाइट: hevlich.com/fractique"></a>
   </p>
   <p>

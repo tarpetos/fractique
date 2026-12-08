@@ -6,10 +6,10 @@
     <a href="README_CN.md">简体中文</a> · <a href="README_PT.md">Português</a> · <a href="README_KO.md">한국어</a> · <a href="README_HI.md">हिन्दी</a> · <a href="README_TR.md">Türkçe</a> · <a href="README_PL.md">Polski</a> · <a href="README_ID.md">Bahasa Indonesia</a>
   </sub></p>
   <p>
-    <a href="https://github.com/tarpetos/fractique/releases/latest"><img src="https://img.shields.io/github/v/release/tarpetos/fractique?label=%D1%80%D0%B5%D0%BB%D1%96%D0%B7&color=e8743b" alt="Останній реліз"></a>
-    <a href="https://github.com/tarpetos/fractique/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/tarpetos/fractique/ci-master.yml?branch=master&label=CI&logo=github" alt="CI"></a>
-    <a href="https://github.com/tarpetos/fractique/releases"><img src="https://img.shields.io/endpoint?url=https%3A%2F%2Ftarpetos.github.io%2Ffractique%2Fdownloads.json&label=%D0%B7%D0%B0%D0%B2%D0%B0%D0%BD%D1%82%D0%B0%D0%B6%D0%B5%D0%BD%D0%BD%D1%8F" alt="Завантаження"></a>
-    <a href="https://github.com/sponsors/tarpetos"><img src="https://img.shields.io/github/sponsors/tarpetos?label=%D1%81%D0%BF%D0%BE%D0%BD%D1%81%D0%BE%D1%80&logo=githubsponsors&color=ea4aaa" alt="Спонсор"></a>
+    <a href="https://github.com/tarpetos/fractique/releases/latest"><img src="https://tarpetos.github.io/fractique/badges/release-uk.svg?label=%D1%80%D0%B5%D0%BB%D1%96%D0%B7" alt="Останній реліз"></a>
+    <a href="https://github.com/tarpetos/fractique/actions/workflows/ci.yml"><img src="https://github.com/tarpetos/fractique/actions/workflows/ci-master.yml/badge.svg?branch=master" alt="CI"></a>
+    <a href="https://github.com/tarpetos/fractique/releases"><img src="https://tarpetos.github.io/fractique/badges/downloads-uk.svg?label=%D0%B7%D0%B0%D0%B2%D0%B0%D0%BD%D1%82%D0%B0%D0%B6%D0%B5%D0%BD%D0%BD%D1%8F" alt="Завантаження"></a>
+    <a href="https://github.com/sponsors/tarpetos"><img src="https://img.shields.io/badge/%D1%81%D0%BF%D0%BE%D0%BD%D1%81%D0%BE%D1%80-%E2%9D%A4-ea4aaa?logo=githubsponsors" alt="Спонсор"></a>
     <a href="https://hevlich.com/fractique/"><img src="https://img.shields.io/static/v1?label=%D1%81%D0%B0%D0%B9%D1%82&message=hevlich.com%2Ffractique&color=5faaf0" alt="сайт: hevlich.com/fractique"></a>
   </p>
   <p>

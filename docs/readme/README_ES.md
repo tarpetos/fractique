@@ -6,10 +6,10 @@
     <a href="README_CN.md">简体中文</a> · <a href="README_PT.md">Português</a> · <a href="README_KO.md">한국어</a> · <a href="README_HI.md">हिन्दी</a> · <a href="README_TR.md">Türkçe</a> · <a href="README_PL.md">Polski</a> · <a href="README_ID.md">Bahasa Indonesia</a>
   </sub></p>
   <p>
-    <a href="https://github.com/tarpetos/fractique/releases/latest"><img src="https://img.shields.io/github/v/release/tarpetos/fractique?label=versi%C3%B3n&color=e8743b" alt="Última versión"></a>
-    <a href="https://github.com/tarpetos/fractique/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/tarpetos/fractique/ci-master.yml?branch=master&label=CI&logo=github" alt="CI"></a>
-    <a href="https://github.com/tarpetos/fractique/releases"><img src="https://img.shields.io/endpoint?url=https%3A%2F%2Ftarpetos.github.io%2Ffractique%2Fdownloads.json&label=descargas" alt="Descargas"></a>
-    <a href="https://github.com/sponsors/tarpetos"><img src="https://img.shields.io/github/sponsors/tarpetos?label=patrocinador&logo=githubsponsors&color=ea4aaa" alt="Patrocinador"></a>
+    <a href="https://github.com/tarpetos/fractique/releases/latest"><img src="https://tarpetos.github.io/fractique/badges/release-es.svg?label=versi%C3%B3n" alt="Última versión"></a>
+    <a href="https://github.com/tarpetos/fractique/actions/workflows/ci.yml"><img src="https://github.com/tarpetos/fractique/actions/workflows/ci-master.yml/badge.svg?branch=master" alt="CI"></a>
+    <a href="https://github.com/tarpetos/fractique/releases"><img src="https://tarpetos.github.io/fractique/badges/downloads-es.svg?label=descargas" alt="Descargas"></a>
+    <a href="https://github.com/sponsors/tarpetos"><img src="https://img.shields.io/badge/patrocinador-%E2%9D%A4-ea4aaa?logo=githubsponsors" alt="Patrocinador"></a>
     <a href="https://hevlich.com/fractique/"><img src="https://img.shields.io/static/v1?label=sitio%20web&message=hevlich.com%2Ffractique&color=5faaf0" alt="sitio web: hevlich.com/fractique"></a>
   </p>
   <p>
