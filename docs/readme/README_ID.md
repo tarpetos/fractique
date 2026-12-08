@@ -8,7 +8,7 @@
   <p>
     <a href="https://github.com/tarpetos/fractique/releases/latest"><img src="https://img.shields.io/github/v/release/tarpetos/fractique?label=rilis&color=e8743b" alt="Rilis terbaru"></a>
     <a href="https://github.com/tarpetos/fractique/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/tarpetos/fractique/ci-master.yml?branch=master&label=CI&logo=github" alt="CI"></a>
-    <a href="https://github.com/tarpetos/fractique/releases"><img src="https://img.shields.io/github/downloads/tarpetos/fractique/total?label=unduhan" alt="Unduhan"></a>
+    <a href="https://github.com/tarpetos/fractique/releases"><img src="https://img.shields.io/endpoint?url=https%3A%2F%2Ftarpetos.github.io%2Ffractique%2Fdownloads.json&label=unduhan" alt="Unduhan"></a>
     <a href="https://github.com/sponsors/tarpetos"><img src="https://img.shields.io/github/sponsors/tarpetos?label=sponsor&logo=githubsponsors&color=ea4aaa" alt="Sponsor"></a>
     <a href="https://hevlich.com/fractique/"><img src="https://img.shields.io/static/v1?label=situs%20web&message=hevlich.com%2Ffractique&color=5faaf0" alt="situs web: hevlich.com/fractique"></a>
   </p>
