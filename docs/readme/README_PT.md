@@ -6,10 +6,10 @@
     <a href="README_CN.md">简体中文</a> · <strong>Português</strong> · <a href="README_KO.md">한국어</a> · <a href="README_HI.md">हिन्दी</a> · <a href="README_TR.md">Türkçe</a> · <a href="README_PL.md">Polski</a> · <a href="README_ID.md">Bahasa Indonesia</a>
   </sub></p>
   <p>
-    <a href="https://github.com/tarpetos/fractique/releases/latest"><img src="https://img.shields.io/github/v/release/tarpetos/fractique?label=vers%C3%A3o&color=e8743b" alt="Versão mais recente"></a>
-    <a href="https://github.com/tarpetos/fractique/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/tarpetos/fractique/ci-master.yml?branch=master&label=CI&logo=github" alt="CI"></a>
-    <a href="https://github.com/tarpetos/fractique/releases"><img src="https://img.shields.io/endpoint?url=https%3A%2F%2Ftarpetos.github.io%2Ffractique%2Fdownloads.json&label=downloads" alt="Downloads"></a>
-    <a href="https://github.com/sponsors/tarpetos"><img src="https://img.shields.io/github/sponsors/tarpetos?label=patrocinador&logo=githubsponsors&color=ea4aaa" alt="Patrocinador"></a>
+    <a href="https://github.com/tarpetos/fractique/releases/latest"><img src="https://tarpetos.github.io/fractique/badges/release-pt.svg?label=vers%C3%A3o" alt="Versão mais recente"></a>
+    <a href="https://github.com/tarpetos/fractique/actions/workflows/ci.yml"><img src="https://github.com/tarpetos/fractique/actions/workflows/ci-master.yml/badge.svg?branch=master" alt="CI"></a>
+    <a href="https://github.com/tarpetos/fractique/releases"><img src="https://tarpetos.github.io/fractique/badges/downloads-pt.svg?label=downloads" alt="Downloads"></a>
+    <a href="https://github.com/sponsors/tarpetos"><img src="https://img.shields.io/badge/patrocinador-%E2%9D%A4-ea4aaa?logo=githubsponsors" alt="Patrocinador"></a>
     <a href="https://hevlich.com/fractique/"><img src="https://img.shields.io/static/v1?label=site&message=hevlich.com%2Ffractique&color=5faaf0" alt="site: hevlich.com/fractique"></a>
   </p>
   <p>
