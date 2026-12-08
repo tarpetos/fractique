@@ -9,7 +9,7 @@
     <a href="https://github.com/tarpetos/fractique/releases/latest"><img src="https://tarpetos.github.io/fractique/badges/release-tr.svg?label=s%C3%BCr%C3%BCm" alt="Son sürüm"></a>
     <a href="https://github.com/tarpetos/fractique/actions/workflows/ci.yml"><img src="https://github.com/tarpetos/fractique/actions/workflows/ci-master.yml/badge.svg?branch=master" alt="CI"></a>
     <a href="https://github.com/tarpetos/fractique/releases"><img src="https://tarpetos.github.io/fractique/badges/downloads-tr.svg?label=indirme" alt="İndirme"></a>
-    <a href="https://github.com/sponsors/tarpetos"><img src="https://img.shields.io/badge/sponsor-%E2%9D%A4-ea4aaa?logo=githubsponsors" alt="Sponsor"></a>
+    <a href="https://github.com/sponsors/tarpetos"><img src="https://tarpetos.github.io/fractique/badges/sponsor-tr.svg?label=sponsor" alt="Sponsor"></a>
     <a href="https://hevlich.com/fractique/"><img src="https://img.shields.io/static/v1?label=web%20sitesi&message=hevlich.com%2Ffractique&color=5faaf0" alt="web sitesi: hevlich.com/fractique"></a>
   </p>
   <p>

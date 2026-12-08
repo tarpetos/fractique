@@ -9,7 +9,7 @@
     <a href="https://github.com/tarpetos/fractique/releases/latest"><img src="https://tarpetos.github.io/fractique/badges/release-ja.svg?label=%E3%83%AA%E3%83%AA%E3%83%BC%E3%82%B9" alt="最新リリース"></a>
     <a href="https://github.com/tarpetos/fractique/actions/workflows/ci.yml"><img src="https://github.com/tarpetos/fractique/actions/workflows/ci-master.yml/badge.svg?branch=master" alt="CI"></a>
     <a href="https://github.com/tarpetos/fractique/releases"><img src="https://tarpetos.github.io/fractique/badges/downloads-ja.svg?label=%E3%83%80%E3%82%A6%E3%83%B3%E3%83%AD%E3%83%BC%E3%83%89" alt="ダウンロード"></a>
-    <a href="https://github.com/sponsors/tarpetos"><img src="https://img.shields.io/badge/%E3%82%B9%E3%83%9D%E3%83%B3%E3%82%B5%E3%83%BC-%E2%9D%A4-ea4aaa?logo=githubsponsors" alt="スポンサー"></a>
+    <a href="https://github.com/sponsors/tarpetos"><img src="https://tarpetos.github.io/fractique/badges/sponsor-ja.svg?label=%E3%82%B9%E3%83%9D%E3%83%B3%E3%82%B5%E3%83%BC" alt="スポンサー"></a>
     <a href="https://hevlich.com/fractique/"><img src="https://img.shields.io/static/v1?label=%E3%82%A6%E3%82%A7%E3%83%96%E3%82%B5%E3%82%A4%E3%83%88&message=hevlich.com%2Ffractique&color=5faaf0" alt="ウェブサイト: hevlich.com/fractique"></a>
   </p>
   <p>
