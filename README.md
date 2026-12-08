@@ -10,7 +10,7 @@
     <a href="https://github.com/tarpetos/fractique/actions/workflows/ci.yml"><img src="https://github.com/tarpetos/fractique/actions/workflows/ci-master.yml/badge.svg?branch=master" alt="CI"></a>
     <a href="https://github.com/tarpetos/fractique/releases"><img src="https://tarpetos.github.io/fractique/badges/downloads-en.svg?label=downloads" alt="Downloads"></a>
     <a href="https://github.com/sponsors/tarpetos"><img src="https://tarpetos.github.io/fractique/badges/sponsor-en.svg?label=sponsor" alt="Sponsor"></a>
-    <a href="https://hevlich.com/fractique/"><img src="https://img.shields.io/static/v1?label=website&message=hevlich.com%2Ffractique&color=5faaf0" alt="website: hevlich.com/fractique"></a>
+    <a href="https://hevlich.com/fractique/"><img src="docs/badges/website-en.svg" alt="website: hevlich.com/fractique"></a>
   </p>
   <p>
     <a href="https://apps.apple.com/app/fractique/id6836122841"><img src="assets/badges/app-store-en-us.svg" alt="Download on the App Store" height="48"></a>
