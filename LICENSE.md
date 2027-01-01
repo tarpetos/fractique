@@ -1,4 +1,4 @@
-Required Notice: Copyright 2026 tarpetos (https://github.com/tarpetos)
+Required Notice: Copyright 2027 tarpetos (https://github.com/tarpetos)
 
 This license covers the source code of this repository, except third-party components that carry their own
 license; see THIRD_PARTY_NOTICES.md. For commercial use, ask the licensor for a separate license.
