@@ -85,7 +85,7 @@ write to `dist/`.
 | Windows | `scripts/build/build-win.ps1` | The four programs copied as they are; no installer |
 | Linux | `scripts/build/build-linux.sh [--formats appimage,deb]` | `cargo-packager` |
 | macOS | `scripts/build/build-mac.sh [--formats app,dmg]` | `cargo-packager`, after both kinds of Mac are built and joined with `lipo` into universal programs. The app is not signed by Apple: copied from the `.dmg` it needs `xattr -dr com.apple.quarantine /Applications/Fractique.app` |
-| Android | `scripts/build/build-android.sh`, as the workflow does: the APK, and the App Bundle for Google Play (`Fractique_<version>_play.aab`), which is kept as the artifact `play-android` of the run and is not among the release's files | `cargo-apk`, the Android SDK with platform 36, the NDK, Java 17, the keystore |
+| Android | `scripts/build/build-android.sh`, as the workflow does: the APK, without a purchase, and the App Bundle for Google Play with Fractique Pro (`Fractique_<version>_play.aab`), which is kept as the artifact `play-android` of the run and is not among the release's files | `cargo-apk`, the Android SDK with platform 36, the NDK, Java 17, the keystore |
 | iOS | `scripts/ios/testflight.sh` ([ios.md](ios.md#testflight)), as the workflow does; it goes to TestFlight, not into the release's files | Xcode, xcodegen, the App Store Connect key, a development certificate |
 | The Mac App Store | `scripts/mac/appstore.sh` ([ios.md](ios.md#a-mac-app-store-build)), as the workflow does; it goes to App Store Connect, not into the release's files | Xcode, xcodegen, the App Store Connect key, a development certificate |
 | Docker | `docker build -t fractique-server .` ([server.md](server.md#docker)), as the workflow does on a runner of each processor | Docker |

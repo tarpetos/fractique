@@ -166,6 +166,10 @@
   "pro_failed": "Satın alma tamamlanamadı.",
   "pro_no_product": "App Store yanıt vermiyor. Birazdan yeniden deneyin.",
   "pro_nothing": "Bu Apple Hesabında bir satın alma bulunamadı.",
+  "play_loading": "Google Play’e soruluyor…",
+  "play_waiting": "Google Play bekleniyor…",
+  "play_no_product": "Google Play yanıt vermiyor. Birazdan yeniden deneyin.",
+  "play_nothing": "Bu Google Hesabında bir satın alma bulunamadı.",
   "pro_not_allowed": "Bu aygıtta satın almalar kapalı.",
   "pro_deferred": "Satın alma onay bekliyor."
 }

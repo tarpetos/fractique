@@ -166,6 +166,10 @@
   "pro_failed": "Não foi possível concluir a compra.",
   "pro_no_product": "A App Store não respondeu. Tente de novo em instantes.",
   "pro_nothing": "Nenhuma compra encontrada nesta conta Apple.",
+  "play_loading": "Consultando o Google Play…",
+  "play_waiting": "Aguardando o Google Play…",
+  "play_no_product": "O Google Play não respondeu. Tente de novo em instantes.",
+  "play_nothing": "Nenhuma compra encontrada nesta Conta do Google.",
   "pro_not_allowed": "As compras estão desativadas neste dispositivo.",
   "pro_deferred": "A compra aguarda aprovação."
 }

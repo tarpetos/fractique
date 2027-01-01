@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+* **Android:** a build for Google Play, with Fractique Pro as one purchase; the APK here stays free in full.
+* **Android:** made for Android 16 and for phones with 16 KB memory pages.
+
 ## 1.0.7
 
 * **App Store builds:** after the 2nd, 10th and 30th saved picture the app asks for a rating with Apple's own prompt.

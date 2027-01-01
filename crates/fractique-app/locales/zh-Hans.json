@@ -166,6 +166,10 @@
   "pro_failed": "购买未能完成。",
   "pro_no_product": "App Store 没有响应，请稍后再试。",
   "pro_nothing": "此 Apple 账户下没有找到购买记录。",
+  "play_loading": "正在连接 Google Play…",
+  "play_waiting": "正在等待 Google Play…",
+  "play_no_product": "Google Play 没有响应，请稍后再试。",
+  "play_nothing": "此 Google 账户下没有找到购买记录。",
   "pro_not_allowed": "此设备已停用购买功能。",
   "pro_deferred": "购买正在等待批准。"
 }

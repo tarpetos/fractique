@@ -166,6 +166,10 @@
   "pro_failed": "Pembelian tidak dapat diselesaikan.",
   "pro_no_product": "App Store tidak merespons. Coba lagi sebentar lagi.",
   "pro_nothing": "Tidak ada pembelian di Akun Apple ini.",
+  "play_loading": "Menghubungi Google Play…",
+  "play_waiting": "Menunggu Google Play…",
+  "play_no_product": "Google Play tidak merespons. Coba lagi sebentar lagi.",
+  "play_nothing": "Tidak ada pembelian di Akun Google ini.",
   "pro_not_allowed": "Pembelian dinonaktifkan di perangkat ini.",
   "pro_deferred": "Pembelian menunggu persetujuan."
 }

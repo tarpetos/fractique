@@ -166,6 +166,10 @@
   "pro_failed": "ख़रीदारी पूरी नहीं हो सकी।",
   "pro_no_product": "App Store से जवाब नहीं मिला। थोड़ी देर में फिर कोशिश करें।",
   "pro_nothing": "इस Apple खाते में कोई ख़रीदारी नहीं मिली।",
+  "play_loading": "Google Play से पूछा जा रहा है…",
+  "play_waiting": "Google Play का इंतज़ार है…",
+  "play_no_product": "Google Play से जवाब नहीं मिला। थोड़ी देर में फिर कोशिश करें।",
+  "play_nothing": "इस Google खाते में कोई ख़रीदारी नहीं मिली।",
   "pro_not_allowed": "इस डिवाइस पर ख़रीदारी बंद है।",
   "pro_deferred": "ख़रीदारी मंज़ूरी का इंतज़ार कर रही है।"
 }

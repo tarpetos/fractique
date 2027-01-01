@@ -166,6 +166,10 @@
   "pro_failed": "구입을 완료하지 못했습니다.",
   "pro_no_product": "App Store가 응답하지 않습니다. 잠시 후 다시 시도해 주세요.",
   "pro_nothing": "이 Apple 계정에는 구입 내역이 없습니다.",
+  "play_loading": "Google Play에 확인하는 중…",
+  "play_waiting": "Google Play를 기다리는 중…",
+  "play_no_product": "Google Play가 응답하지 않습니다. 잠시 후 다시 시도해 주세요.",
+  "play_nothing": "이 Google 계정에는 구입 내역이 없습니다.",
   "pro_not_allowed": "이 기기에서는 구입이 제한되어 있습니다.",
   "pro_deferred": "구입 승인을 기다리고 있습니다."
 }

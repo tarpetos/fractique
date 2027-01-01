@@ -164,20 +164,21 @@ and what does not. In a browser the app has no export, no scene files and no upd
 
 ### Free and Fractique Pro
 
-Every feature of Fractique is free on every platform. The builds from the App Store (iPhone, iPad, Mac) have one
-purchase, **Fractique Pro**: paid once, kept for good. Bought on one device, it is there on the others of the same Apple
-Account when the app is opened on them; **Restore purchases** asks the App Store again where that did not happen.
+The builds from the App Store (iPhone, iPad, Mac) and from Google Play have one purchase, **Fractique Pro**: paid once,
+kept for good. Every other build is free in full. Bought on one device, it is there on the others of the same Apple
+Account or Google Account when the app is opened on them; **Restore purchases** asks the store again where that did not
+happen. A purchase in one store does not count in the other.
 
 | Where | Free | Needs Fractique Pro |
 | --- | --- | --- |
-| Windows, Linux, Android, the web, and every build made without the `store` feature | Everything | Nothing: these builds hold no purchase |
-| The App Store builds | Everything on the screen at any size; **Auto**; every size of the lists, 3840 × 2160 too, as the picture's size and as an export; three exports a day (**Save** or **Share**) | More than three exports a day; a size typed into **Custom**, as the picture's size and as an export; hiding the panels to see the picture alone (the eye, **H**, a tap on a phone's picture) |
+| Windows, Linux, the Android APK from GitHub, the web, and every build made without the `store` feature | Everything | Nothing: these builds hold no purchase |
+| The App Store and Google Play builds | Everything on the screen at any size; **Auto**; every size of the lists, 3840 × 2160 too, as the picture's size and as an export; three exports a day (**Save** or **Share**) | More than three exports a day; a size typed into **Custom**, as the picture's size and as an export; hiding the panels to see the picture alone (the eye, **H**, a tap on a phone's picture) |
 
 Without the purchase three pictures a day are saved or shared, at any size of the lists and at any quality. The
 export sheet says how many are left: "Free saves left today: 2". A picture counts once it is made for **Save** or
 **Share**, not when an export is cancelled or fails. The count is kept on the device and starts again at midnight
 by the device's clock; nothing is sent anywhere, so it does not follow the person to another device. On an iPhone and an iPad
-deleting the app does not clear it; on a Mac it does. With Fractique Pro nothing is counted.
+deleting the app does not clear it; on a Mac and on Android it does. With Fractique Pro nothing is counted.
 
 **Custom** has a small lock. Pressing **Apply** under it, pressing **Save** or **Share** with a typed size, or
 pressing **Save** or **Share** when no free save is left opens the **Fractique Pro** sheet: the price as the App

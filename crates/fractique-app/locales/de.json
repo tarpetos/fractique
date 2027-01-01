@@ -166,6 +166,10 @@
   "pro_failed": "Der Kauf hat nicht geklappt.",
   "pro_no_product": "Der App Store antwortet nicht. Versuch es gleich noch einmal.",
   "pro_nothing": "Für diesen Apple Account wurde kein Kauf gefunden.",
+  "play_loading": "Google Play wird gefragt…",
+  "play_waiting": "Warten auf Google Play…",
+  "play_no_product": "Google Play antwortet nicht. Versuch es gleich noch einmal.",
+  "play_nothing": "Für dieses Google-Konto wurde kein Kauf gefunden.",
   "pro_not_allowed": "Käufe sind auf diesem Gerät deaktiviert.",
   "pro_deferred": "Der Kauf wartet auf Genehmigung."
 }

@@ -166,6 +166,10 @@
   "pro_failed": "The purchase did not go through.",
   "pro_no_product": "The App Store did not answer. Try again in a moment.",
   "pro_nothing": "No earlier purchase was found for this Apple Account.",
+  "play_loading": "Asking Google Play…",
+  "play_waiting": "Waiting for Google Play…",
+  "play_no_product": "Google Play did not answer. Try again in a moment.",
+  "play_nothing": "No earlier purchase was found for this Google Account.",
   "pro_not_allowed": "Purchases are switched off on this device.",
   "pro_deferred": "The purchase is waiting for approval."
 }
