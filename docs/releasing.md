@@ -70,6 +70,7 @@ The workflows are two. Each is one entry file that calls the others, so GitHub s
 | Run | When | Entry | Calls |
 | --- | --- | --- | --- |
 | `CI` | Every pull request, and again when its title is edited | `ci.yml` (the title, what changed) | `lint.yml`, `test.yml` |
+| `Cache` | A merge that changes the dependencies or the checks, every third day, and by hand | `cache.yml` (the checks on `master`, for the caches the pull requests start from) | `lint.yml`, `test.yml` |
 | `Release` | A version tag, or by hand | `release.yml` (the version, the publishing) | `release-desktop.yml`, `release-android.yml`, `release-ios.yml`, `release-mac.yml`, `release-docker.yml` |
 
 An edited title checks the title alone: the code's jobs of that run are skipped, and those of the commit's own run
