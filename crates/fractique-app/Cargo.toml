@@ -82,7 +82,7 @@ build_targets = ["aarch64-linux-android", "armv7-linux-androideabi"]
 
 [package.metadata.android.sdk]
 min_sdk_version = 26
-target_sdk_version = 35
+target_sdk_version = 36
 
 # Android 9 and older add a picture to the gallery only with this; newer ones need nothing.
 [[package.metadata.android.uses_permission]]
