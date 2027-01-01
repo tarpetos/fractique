@@ -31,7 +31,7 @@
   "applicationCategory": "DesignApplication",
   "operatingSystem": "Windows, macOS, Linux, Android, iOS, iPadOS",
   "downloadUrl": "https://github.com/tarpetos/fractique/releases/latest",
-  "installUrl": "https://apps.apple.com/app/fractique/id6836122841",
+  "installUrl": ["https://apps.apple.com/app/fractique/id6836122841", "https://play.google.com/store/apps/details?id=app.fractique"],
   "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}
 }
 </script>
@@ -220,6 +220,7 @@
         <a data-asset="Fractique_|.AppImage" href="https://github.com/tarpetos/fractique/releases/latest">Linux<span>.AppImage</span></a>
         <a data-asset="Fractique_|.deb" href="https://github.com/tarpetos/fractique/releases/latest">Debian, Ubuntu<span>.deb</span></a>
         <a data-asset="Fractique_|.apk" href="https://github.com/tarpetos/fractique/releases/latest">Android<span>.apk</span></a>
+        <a href="https://play.google.com/store/apps/details?id=app.fractique">Android<span>Google Play</span></a>
         <a href="https://apps.apple.com/app/fractique/id6836122841">iPhone, iPad, Mac<span>App Store</span></a>
       </div>
     </div>
@@ -301,7 +302,7 @@
         <tr><td><b>Windows</b> x64</td><td>.exe</td><td>One portable file that updates itself.</td></tr>
         <tr><td><b>macOS</b> Intel and Apple Silicon</td><td>.dmg, <a href="https://apps.apple.com/app/fractique/id6836122841">App Store</a></td><td>One universal app.</td></tr>
         <tr><td><b>Linux</b> x64</td><td>.AppImage, .deb</td><td>Updates from a window in the app.</td></tr>
-        <tr><td><b>Android</b></td><td>.apk</td><td>A phone screen of its own: one button makes a new picture, a swipe goes to the next.</td></tr>
+        <tr><td><b>Android</b></td><td><a href="https://play.google.com/store/apps/details?id=app.fractique">Google Play</a>, .apk</td><td>A phone screen of its own: one button makes a new picture, a swipe goes to the next. From Google Play, three pictures a day for free and Fractique Pro, one purchase, for more; the .apk has no limit.</td></tr>
         <tr><td><b>iPhone, iPad, Mac</b></td><td><a href="https://apps.apple.com/app/fractique/id6836122841">App Store</a></td><td>Three pictures a day for free; Fractique Pro, one purchase for all three, for more.</td></tr>
       </table>
     </div>
@@ -324,7 +325,7 @@
 
   <section id="safety">
     <h2>Safe download</h2>
-    <p class="sub">Fractique is downloaded only from this page, from <a href="https://github.com/tarpetos/fractique/releases">GitHub Releases</a> and from the App Store. Every release lists the SHA-256 checksum of each file in <code>SHA256SUMS.txt</code>; compare it with your download. Updates from inside the app check a signature before they install.</p>
+    <p class="sub">Fractique is downloaded only from this page, from <a href="https://github.com/tarpetos/fractique/releases">GitHub Releases</a>, from the App Store and from Google Play. Every release lists the SHA-256 checksum of each file in <code>SHA256SUMS.txt</code>; compare it with your download. Updates from inside the app check a signature before they install.</p>
     <div class="two">
       <div class="panel">
         <b>Windows</b> (PowerShell, in the download folder)
@@ -348,6 +349,7 @@
       <a href="https://github.com/tarpetos/fractique/blob/master/docs/usage.md">How to use it</a>
       <a href="https://github.com/tarpetos/fractique/releases">All releases</a>
       <a href="https://apps.apple.com/app/fractique/id6836122841">App Store</a>
+      <a href="https://play.google.com/store/apps/details?id=app.fractique">Google Play</a>
       <a href="https://github.com/tarpetos/fractique/issues">Report a bug</a>
       <a href="https://github.com/tarpetos/fractique/blob/master/LICENSE.md">Licence</a>
       <a href="privacy">Privacy</a>
@@ -379,15 +381,20 @@
     windows: ["Fractique_|_x64.exe", "Download for Windows"],
     mac: [null, "Get it on the Mac App Store"],
     linux: ["Fractique_|.AppImage", "Download for Linux"],
-    android: ["Fractique_|.apk", "Download for Android"],
+    android: [null, "Get it on Google Play"],
     ios: [null, "Get it on the App Store"],
   }[os];
-  const appStore = os === "ios" || os === "mac";
+  const stores = {
+    mac: ["https://apps.apple.com/app/fractique/id6836122841", "Mac, iPhone and iPad · the .dmg and other systems below"],
+    ios: ["https://apps.apple.com/app/fractique/id6836122841", "iPhone, iPad and Mac · other systems below"],
+    android: ["https://play.google.com/store/apps/details?id=app.fractique", "Android phones and tablets · the .apk and other systems below"],
+  };
+  const store = stores[os];
   const btn = document.getElementById("main-btn");
   if (wanted) document.getElementById("main-label").textContent = wanted[1];
-  if (appStore) {
-    btn.href = "https://apps.apple.com/app/fractique/id6836122841";
-    document.getElementById("main-meta").textContent = os === "mac" ? "Mac, iPhone and iPad · the .dmg and other systems below" : "iPhone, iPad and Mac · other systems below";
+  if (store) {
+    btn.href = store[0];
+    document.getElementById("main-meta").textContent = store[1];
   }
   const mb = (n) => `${Math.round(n / 1048576)} MB`;
   fetch("https://api.github.com/repos/tarpetos/fractique/releases/latest")
@@ -401,7 +408,7 @@
         const asset = find(a.dataset.asset);
         if (asset) a.href = asset.browser_download_url;
       }
-      if (appStore) return;
+      if (store) return;
       const main = wanted && find(wanted[0]);
       if (main) {
         btn.href = main.browser_download_url;
