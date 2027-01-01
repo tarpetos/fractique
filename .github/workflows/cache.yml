@@ -1,8 +1,8 @@
-name: Cache
+name: Build cache
 
 # A pull request can read the caches of master and its own, not those of another pull request. CI runs on pull
-# requests only, so without this each of them compiled every dependency again. The checks run here as they do there,
-# which gives their caches the same keys. GitHub deletes a cache that nobody has read for a week, hence the schedule.
+# requests only, so without this each of them compiled every dependency again. The jobs are the same as there, so their
+# caches have the same keys, but no test is run. GitHub deletes a cache that nobody has read for a week, hence the schedule.
 on:
   push:
     branches: [master]
@@ -29,3 +29,4 @@ jobs:
     uses: ./.github/workflows/test.yml
     with:
       rust: true
+      build_only: true

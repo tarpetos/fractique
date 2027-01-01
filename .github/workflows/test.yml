@@ -6,6 +6,10 @@ on:
       rust:
         type: boolean
         default: false
+      # For cache.yml: what the tests need is built, and no test is run.
+      build_only:
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -48,14 +52,16 @@ jobs:
       - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
         with:
           key: ${{ matrix.os }}
+          # A cache saved in a pull request is of no use to the next one, see cache.yml.
+          save-if: ${{ github.ref == 'refs/heads/master' }}
       - name: The whole workspace
         if: matrix.all
-        run: cargo test --locked --release
+        run: cargo test --locked --release ${{ inputs.build_only && '--no-run' || '' }}
       - name: The renderer
         if: ${{ !matrix.all }}
-        run: cargo test --locked --release -p fractique-core
+        run: cargo test --locked --release -p fractique-core ${{ inputs.build_only && '--no-run' || '' }}
       - name: Without threads
-        run: cargo test --locked --release -p fractique-core --no-default-features
+        run: cargo test --locked --release -p fractique-core --no-default-features ${{ inputs.build_only && '--no-run' || '' }}
       - name: Everything compiles
         if: matrix.check
         run: cargo check --locked --workspace --all-targets

@@ -70,11 +70,11 @@ The workflows are three. Each is one entry file that calls the others, so GitHub
 | Run | When | Entry | Calls |
 | --- | --- | --- | --- |
 | `CI` | Every pull request, and again when its title is edited | `ci.yml` (the title, what changed) | `lint.yml`, `test.yml` |
-| `Cache` | A merge that changes the dependencies or the checks, every third day, and by hand | `cache.yml` (the checks on `master`, for the caches the pull requests start from) | `lint.yml`, `test.yml` |
+| `Build cache` | A merge that changes the dependencies or the checks, every third day, and by hand | `cache.yml` (builds on `master` what the checks need, for the caches the pull requests start from; runs no tests) | `lint.yml`, `test.yml` |
 | `Release` | A version tag, or by hand | `release.yml` (the version, the publishing) | `release-desktop.yml`, `release-android.yml`, `release-ios.yml`, `release-mac.yml`, `release-docker.yml` |
 
 An edited title checks the title alone: the code's jobs of that run are skipped, and those of the commit's own run
-keep their result. A push to `master` runs the code's checks only for their caches: what is merged was checked in its
+keep their result. A push to `master` builds only the caches: what is merged was checked in its
 pull request. One more
 file, `ios-sim.yml`, is started by hand only: it runs the app in the iOS Simulator
 ([ios.md](ios.md#in-the-simulator)).
