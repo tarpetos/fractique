@@ -87,6 +87,8 @@ const SOONER_SIDE: f32 = 640.0;
 #[cfg(target_os = "linux")]
 const WINDOW_RADIUS: f32 = 12.0;
 const MIDDLE_SAMPLES: u32 = 16;
+#[cfg(target_os = "android")]
+const PRIVACY_POLICY: &str = "https://hevlich.com/fractique/privacy";
 const FULL_SIDE: f32 = if cfg!(target_arch = "wasm32") {
     900.0
 } else if cfg!(any(target_os = "android", target_os = "ios")) {
@@ -5897,6 +5899,29 @@ impl App {
             egui::FontId::monospace(12.0),
             egui::Color32::from_white_alpha(140),
         );
+        // Google Play asks for the privacy policy inside the app too.
+        #[cfg(target_os = "android")]
+        {
+            let ink = egui::Color32::from_white_alpha(235);
+            let galley = ui
+                .painter()
+                .layout_no_wrap(self.t("privacy_policy"), font(13.0, MEDIUM), ink);
+            let pill = egui::Rect::from_min_max(
+                egui::pos2(card.right() - 12.0 - galley.size().x - 28.0, card.center().y - 15.0),
+                egui::pos2(card.right() - 12.0, card.center().y + 15.0),
+            );
+            let response = ui.interact(pill, ui.scope_id().with("settings privacy"), egui::Sense::click());
+            let lift = (22.0 * widgets::lit(ui, &response)) as u8;
+            ui.painter().rect_filled(
+                pill,
+                egui::CornerRadius::same(15),
+                egui::Color32::from_white_alpha(30 + lift),
+            );
+            ui.painter().galley(pill.center() - galley.size() * 0.5, galley, ink);
+            if response.clicked() {
+                ui.ctx().open_url(egui::OpenUrl::new_tab(PRIVACY_POLICY));
+            }
+        }
         // The App Store and the phones' stores update their own builds, which may not point at a download outside them.
         #[cfg(not(any(target_os = "android", target_os = "ios", target_arch = "wasm32", feature = "store")))]
         if !self.phone.on {
