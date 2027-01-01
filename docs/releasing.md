@@ -109,7 +109,8 @@ of its own, so a build that arrived is not sent again.
 [`.claude/app-store-release.md`](../.claude/app-store-release.md) holds what a release to the stores needs: the
 identifiers, the commands for each platform, the sizes of the screenshots and what passed the first review.
 
-Google Play takes the App Bundle of the tag's run, uploaded by hand in Play Console. The keystore's key is the
+Google Play takes the App Bundle of the tag's run, uploaded by hand in Play Console. The texts of its page
+are in `store/play/`, one file for each language, checked by `tools/store/check_listing.py`. The keystore's key is the
 upload key there. Play wants a higher version code with every upload; it follows the version in `Cargo.toml`.
 
 ## How the app updates

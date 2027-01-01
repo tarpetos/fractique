@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 1.0.8
 
 * **Android:** a build for Google Play, with Fractique Pro as one purchase; the APK here stays free in full.
 * **Android:** made for Android 16 and for phones with 16 KB memory pages.
