@@ -1,5 +1,8 @@
 #![cfg_attr(
-    not(all(feature = "store", any(target_os = "ios", target_os = "macos"))),
+    not(all(
+        feature = "store",
+        any(target_os = "ios", target_os = "macos", target_os = "android")
+    )),
     allow(dead_code)
 )]
 
@@ -287,7 +290,12 @@ pub fn open(ctx: &eframe::egui::Context) -> Option<Store> {
         }
         Some(crate::storekit::open(ctx))
     }
-    #[cfg(not(any(target_os = "ios", target_os = "macos")))]
+    #[cfg(target_os = "android")]
+    {
+        let _ = asked;
+        Some(crate::play::open(ctx))
+    }
+    #[cfg(not(any(target_os = "ios", target_os = "macos", target_os = "android")))]
     {
         let _ = ctx;
         fake(&asked?)

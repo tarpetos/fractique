@@ -59,7 +59,7 @@ and no release. After a fix the tag is deleted, here and on GitHub, and pushed a
 
 Started by hand, from a branch or from a tag, the workflow builds and sends nothing: the installers and the APK are
 kept as artifacts, the two Apple builds are signed and checked, and the image is built and asked for an answer. With
-**desktop**, **ios**, **mac** or **docker** chosen it builds that one alone, with **appstore** the two Apple builds,
+**desktop**, **android**, **ios**, **mac** or **docker** chosen it builds that one alone, with **appstore** the two Apple builds,
 to try them before a tag. One exception: with **testflight** ticked, the iOS build goes to TestFlight once every
 build asked for has succeeded, to try a branch on an iPhone (`gh workflow run release.yml --ref <branch> -f
 platforms=ios -f testflight=true`). It reaches the team's testers only, under the version in the files and a new
@@ -87,7 +87,7 @@ write to `dist/`.
 | Windows | `scripts/build/build-win.ps1` | The four programs copied as they are; no installer |
 | Linux | `scripts/build/build-linux.sh [--formats appimage,deb]` | `cargo-packager` |
 | macOS | `scripts/build/build-mac.sh [--formats app,dmg]` | `cargo-packager`, after both kinds of Mac are built and joined with `lipo` into universal programs. The app is not signed by Apple: copied from the `.dmg` it needs `xattr -dr com.apple.quarantine /Applications/Fractique.app` |
-| Android | `cargo apk build --release --lib` in `crates/fractique-app`, as the workflow does | `cargo-apk`, the Android NDK, Java 17, the keystore |
+| Android | `scripts/build/build-android.sh`, as the workflow does: the APK, without a purchase, and the App Bundle for Google Play with Fractique Pro (`Fractique_<version>_play.aab`), which is kept as the artifact `play-android` of the run and is not among the release's files | `cargo-apk`, the Android SDK with platform 36, the NDK, Java 17, the keystore |
 | iOS | `scripts/ios/testflight.sh` ([ios.md](ios.md#testflight)), as the workflow does; it goes to TestFlight, not into the release's files | Xcode, xcodegen, the App Store Connect key, a development certificate |
 | The Mac App Store | `scripts/mac/appstore.sh` ([ios.md](ios.md#a-mac-app-store-build)), as the workflow does; it goes to App Store Connect, not into the release's files | Xcode, xcodegen, the App Store Connect key, a development certificate |
 | Docker | `docker build -t fractique-server .` ([server.md](server.md#docker)), as the workflow does on a runner of each processor | Docker |
@@ -108,6 +108,9 @@ of its own, so a build that arrived is not sent again.
 
 [`.claude/app-store-release.md`](../.claude/app-store-release.md) holds what a release to the stores needs: the
 identifiers, the commands for each platform, the sizes of the screenshots and what passed the first review.
+
+Google Play takes the App Bundle of the tag's run, uploaded by hand in Play Console. The keystore's key is the
+upload key there. Play wants a higher version code with every upload; it follows the version in `Cargo.toml`.
 
 ## How the app updates
 

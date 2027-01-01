@@ -65,6 +65,7 @@
   "open": "Otwórz",
   "save": "Zapisz",
   "updates": "Aktualizacje",
+  "privacy_policy": "Polityka prywatności",
   "updates_title": "Aktualizacje i nowości",
   "you_have": "Masz Fractique {v}.",
   "check": "Sprawdź aktualizacje",
@@ -166,6 +167,10 @@
   "pro_failed": "Nie udało się dokończyć zakupu.",
   "pro_no_product": "App Store nie odpowiada. Spróbuj za chwilę.",
   "pro_nothing": "Na tym koncie Apple nie znaleziono zakupu.",
+  "play_loading": "Łączenie z Google Play…",
+  "play_waiting": "Czekamy na Google Play…",
+  "play_no_product": "Google Play nie odpowiada. Spróbuj za chwilę.",
+  "play_nothing": "Na tym koncie Google nie znaleziono zakupu.",
   "pro_not_allowed": "Zakupy są wyłączone na tym urządzeniu.",
   "pro_deferred": "Zakup czeka na zatwierdzenie."
 }

@@ -5,6 +5,7 @@ import re
 import sys
 
 LIMITS = {"name": 30, "subtitle": 30, "keywords": 100, "promotional_text": 170, "description": 4000}
+PLAY_LIMITS = {"title": 30, "short_description": 80, "full_description": 4000}
 LOCALES = [
     "en-US", "de-DE", "es-ES", "fr-FR", "hi", "id", "it", "ja", "ko",
     "pl", "pt-BR", "ru", "tr", "uk", "zh-Hans",
@@ -44,9 +45,23 @@ def check(folder):
     return errors
 
 
+def check_play(folder):
+    errors = []
+    for locale in LOCALES:
+        path = folder / f"{locale}.json"
+        fields = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
+        for key, limit in PLAY_LIMITS.items():
+            length = len(fields.get(key, ""))
+            if length == 0 or length > limit:
+                errors.append(f"play {locale}: {key} is {length} characters, the limit is {limit}")
+        if re.search(r"iPhone|iPad|App Store|Apple", " ".join(fields.values())):
+            errors.append(f"play {locale}: names Apple")
+    return errors
+
+
 def main():
     folder = pathlib.Path(__file__).resolve().parents[2] / "store" / "listing"
-    errors = check(folder)
+    errors = check(folder) + check_play(folder.parent / "play")
     for error in errors:
         print(error)
     if errors:

@@ -65,6 +65,7 @@
   "open": "Открыть",
   "save": "Сохранить",
   "updates": "Обновления",
+  "privacy_policy": "Конфиденциальность",
   "updates_title": "Обновления и что нового",
   "you_have": "У вас Fractique {v}.",
   "check": "Проверить обновления",
@@ -166,6 +167,10 @@
   "pro_failed": "Покупку не удалось завершить.",
   "pro_no_product": "App Store не отвечает. Попробуйте чуть позже.",
   "pro_nothing": "В этой учётной записи Apple покупка не найдена.",
+  "play_loading": "Обращаемся к Google Play…",
+  "play_waiting": "Ждём ответа Google Play…",
+  "play_no_product": "Google Play не отвечает. Попробуйте чуть позже.",
+  "play_nothing": "В этом аккаунте Google покупка не найдена.",
   "pro_not_allowed": "На этом устройстве покупки отключены.",
   "pro_deferred": "Покупка ждёт одобрения."
 }

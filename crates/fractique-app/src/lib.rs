@@ -23,6 +23,8 @@ mod motion;
 mod orbit;
 mod pace;
 mod phone;
+#[cfg(any(all(feature = "store", target_os = "android"), test))]
+mod play;
 mod preview;
 mod probe;
 #[cfg(target_os = "linux")]
@@ -85,6 +87,8 @@ const SOONER_SIDE: f32 = 640.0;
 #[cfg(target_os = "linux")]
 const WINDOW_RADIUS: f32 = 12.0;
 const MIDDLE_SAMPLES: u32 = 16;
+#[cfg(target_os = "android")]
+const PRIVACY_POLICY: &str = "https://hevlich.com/fractique/privacy";
 const FULL_SIDE: f32 = if cfg!(target_arch = "wasm32") {
     900.0
 } else if cfg!(any(target_os = "android", target_os = "ios")) {
@@ -240,14 +244,16 @@ impl Family {
     }
 }
 
-fn offered(family: Family, store: bool) -> bool {
-    family != Family::Android || !store
+const APPLE_STORE: bool = cfg!(all(feature = "store", not(target_os = "android")));
+
+fn offered(family: Family, apple: bool) -> bool {
+    family != Family::Android || !apple
 }
 
 fn sizes() -> impl Iterator<Item = (&'static str, [u32; 2])> {
     SIZES
         .iter()
-        .filter(|(_, _, family)| offered(*family, cfg!(feature = "store")))
+        .filter(|(_, _, family)| offered(*family, APPLE_STORE))
         .map(|(name, size, _)| (*name, *size))
 }
 const LARGEST_SIDE: u32 = 16384;
@@ -270,7 +276,7 @@ fn size_list(
     let listed = chosen.is_some_and(is_listed);
     let groups: Vec<Family> = Family::ALL
         .into_iter()
-        .filter(|family| offered(*family, cfg!(feature = "store")))
+        .filter(|family| offered(*family, APPLE_STORE))
         .collect();
     let remembered = egui::Id::unique("size_group");
     let of_chosen = || {
@@ -4369,7 +4375,7 @@ impl App {
         }
     }
 
-    // An App Store build shows the picture alone with Fractique Pro: without it the eye offers the purchase, and a
+    // A store's build shows the picture alone with Fractique Pro: without it the eye offers the purchase, and a
     // tap on a phone's picture keeps the panels.
     fn hide_panels(&mut self, on: bool) {
         #[cfg(feature = "store")]
@@ -4486,13 +4492,14 @@ impl App {
         }
         ui.add_space(14.0);
         let full = ui.available_width();
+        let shop = |apple: &str, google: &str| self.t(if cfg!(target_os = "android") { google } else { apple });
         let words = match &state {
-            State::Loading => self.t("pro_loading"),
-            State::Buying => self.t("pro_waiting"),
+            State::Loading => shop("pro_loading", "play_loading"),
+            State::Buying => shop("pro_waiting", "play_waiting"),
             State::Failed(Problem::Told(words)) if !words.is_empty() => words.clone(),
             State::Failed(Problem::Told(_)) => self.t("pro_failed"),
-            State::Failed(Problem::NoProduct) => self.t("pro_no_product"),
-            State::Failed(Problem::NothingToRestore) => self.t("pro_nothing"),
+            State::Failed(Problem::NoProduct) => shop("pro_no_product", "play_no_product"),
+            State::Failed(Problem::NothingToRestore) => shop("pro_nothing", "play_nothing"),
             State::Failed(Problem::NotAllowed) => self.t("pro_not_allowed"),
             State::Failed(Problem::Deferred) => self.t("pro_deferred"),
             State::Ready | State::Owned => String::new(),
@@ -5892,6 +5899,29 @@ impl App {
             egui::FontId::monospace(12.0),
             egui::Color32::from_white_alpha(140),
         );
+        // Google Play asks for the privacy policy inside the app too.
+        #[cfg(target_os = "android")]
+        {
+            let ink = egui::Color32::from_white_alpha(235);
+            let galley = ui
+                .painter()
+                .layout_no_wrap(self.t("privacy_policy"), font(13.0, MEDIUM), ink);
+            let pill = egui::Rect::from_min_max(
+                egui::pos2(card.right() - 12.0 - galley.size().x - 28.0, card.center().y - 15.0),
+                egui::pos2(card.right() - 12.0, card.center().y + 15.0),
+            );
+            let response = ui.interact(pill, ui.scope_id().with("settings privacy"), egui::Sense::click());
+            let lift = (22.0 * widgets::lit(ui, &response)) as u8;
+            ui.painter().rect_filled(
+                pill,
+                egui::CornerRadius::same(15),
+                egui::Color32::from_white_alpha(30 + lift),
+            );
+            ui.painter().galley(pill.center() - galley.size() * 0.5, galley, ink);
+            if response.clicked() {
+                ui.ctx().open_url(egui::OpenUrl::new_tab(PRIVACY_POLICY));
+            }
+        }
         // The App Store and the phones' stores update their own builds, which may not point at a download outside them.
         #[cfg(not(any(target_os = "android", target_os = "ios", target_arch = "wasm32", feature = "store")))]
         if !self.phone.on {
@@ -9165,7 +9195,7 @@ mod tests {
 
     #[test]
     fn the_store_builds_offer_screens_and_apple_devices() {
-        let of = |store: bool| SIZES.iter().filter(move |(_, _, family)| offered(*family, store));
+        let of = |apple: bool| SIZES.iter().filter(move |(_, _, family)| offered(*family, apple));
         assert!(of(true).all(|(_, _, family)| *family != Family::Android));
         assert!(of(false).any(|(_, _, family)| *family == Family::Android));
         for group in Family::ALL {

@@ -65,6 +65,7 @@
   "open": "Apri",
   "save": "Salva",
   "updates": "Aggiornamenti",
+  "privacy_policy": "Informativa privacy",
   "updates_title": "Aggiornamenti e novità",
   "you_have": "Hai Fractique {v}.",
   "check": "Cerca aggiornamenti",
@@ -166,6 +167,10 @@
   "pro_failed": "L’acquisto non è andato a buon fine.",
   "pro_no_product": "L’App Store non risponde. Riprova tra poco.",
   "pro_nothing": "Nessun acquisto trovato per questo account Apple.",
+  "play_loading": "Contatto Google Play…",
+  "play_waiting": "In attesa di Google Play…",
+  "play_no_product": "Google Play non risponde. Riprova tra poco.",
+  "play_nothing": "Nessun acquisto trovato per questo account Google.",
   "pro_not_allowed": "Gli acquisti sono disattivati su questo dispositivo.",
   "pro_deferred": "L’acquisto è in attesa di approvazione."
 }

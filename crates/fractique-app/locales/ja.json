@@ -65,6 +65,7 @@
   "open": "開く",
   "save": "保存",
   "updates": "アップデート",
+  "privacy_policy": "プライバシーポリシー",
   "updates_title": "アップデートと新機能",
   "you_have": "現在のバージョンは Fractique {v} です。",
   "check": "アップデートを確認",
@@ -166,6 +167,10 @@
   "pro_failed": "購入を完了できませんでした。",
   "pro_no_product": "App Store から応答がありません。しばらくしてからもう一度お試しください。",
   "pro_nothing": "この Apple Account には購入履歴がありません。",
+  "play_loading": "Google Play に問い合わせ中…",
+  "play_waiting": "Google Play の応答を待っています…",
+  "play_no_product": "Google Play から応答がありません。しばらくしてからもう一度お試しください。",
+  "play_nothing": "この Google アカウントには購入履歴がありません。",
   "pro_not_allowed": "このデバイスでは購入が制限されています。",
   "pro_deferred": "購入は承認待ちです。"
 }

@@ -65,6 +65,7 @@
   "open": "Ouvrir",
   "save": "Enregistrer",
   "updates": "Mises à jour",
+  "privacy_policy": "Confidentialité",
   "updates_title": "Mises à jour et nouveautés",
   "you_have": "Vous avez Fractique {v}.",
   "check": "Rechercher des mises à jour",
@@ -166,6 +167,10 @@
   "pro_failed": "L’achat n’a pas abouti.",
   "pro_no_product": "L’App Store ne répond pas. Réessayez dans un instant.",
   "pro_nothing": "Aucun achat trouvé pour ce compte Apple.",
+  "play_loading": "Connexion à Google Play…",
+  "play_waiting": "En attente de Google Play…",
+  "play_no_product": "Google Play ne répond pas. Réessayez dans un instant.",
+  "play_nothing": "Aucun achat trouvé pour ce compte Google.",
   "pro_not_allowed": "Les achats sont désactivés sur cet appareil.",
   "pro_deferred": "L’achat attend une approbation."
 }

@@ -502,6 +502,14 @@ The app carries these fonts in `crates/fractique-app/assets/fonts`, each under t
 | Inter | `Inter-Regular.ttf`, `Inter-Medium.ttf`, `Inter-SemiBold.ttf` | `OFL.txt` |
 | Noto Sans JP, Noto Sans SC, Noto Sans KR, Noto Sans Devanagari | `NotoSans*-subset.ttf`: cut down to the characters of the app's own texts | `OFL-NotoSans.txt` |
 
+## The Google Play build
+
+The App Bundle for Google Play, and no other build, holds the parts it uses of the libraries listed with their versions in
+`crates/fractique-app/android/play/libraries.txt`: the Google Play Billing Library and Google Play services, under the
+[Android Software Development Kit License](https://developer.android.com/studio/terms), and AndroidX, Google's
+DataTransport and Firebase encoders, Kotlin and its coroutines, Guava's ListenableFuture and `javax.inject`, under the
+Apache License 2.0.
+
 ## Vendored crates
 
 `vendor/eframe` and `vendor/egui-wgpu` are copies of those crates (MIT OR Apache-2.0) with one fix; see
